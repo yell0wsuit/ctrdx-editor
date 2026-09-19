@@ -34,7 +34,7 @@ namespace CtrDxEditor.Tests
         [Fact]
         public async Task ThemeAppliesAndPersists()
         {
-            var (prefs, editor, store, themes) = Create();
+            (PreferencesViewModel prefs, EditorViewModel editor, InMemorySettingsStore store, List<AppTheme> themes) = Create();
 
             prefs.ThemeIndex = 1;
             await editor.PersistSettingsAsync();
@@ -47,7 +47,7 @@ namespace CtrDxEditor.Tests
         [Fact]
         public void ValidGridTextSetsEditorGrid()
         {
-            var (prefs, editor, _, _) = Create();
+            (PreferencesViewModel prefs, EditorViewModel editor, _, _) = Create();
 
             prefs.GridSizeText = "8";
 
@@ -63,7 +63,7 @@ namespace CtrDxEditor.Tests
         [InlineData("")]
         public void InvalidGridTextIsRejected(string text)
         {
-            var (prefs, editor, _, _) = Create();
+            (PreferencesViewModel prefs, EditorViewModel editor, _, _) = Create();
 
             prefs.GridSizeText = text;
 
@@ -75,7 +75,7 @@ namespace CtrDxEditor.Tests
         [Fact]
         public void PresetUpdatesGridAndText()
         {
-            var (prefs, editor, _, _) = Create();
+            (PreferencesViewModel prefs, EditorViewModel editor, _, _) = Create();
 
             prefs.SetGridSizePreset(16);
 
@@ -88,7 +88,7 @@ namespace CtrDxEditor.Tests
         public async Task ChangingTempFolderPersistsAndNeedsRestart()
         {
             TempLocations temp = TempLocation.Resolve(null, "data", _ => true);
-            var (prefs, _, store, _) = Create(temp: temp, folderPicks: new Queue<string?>(["/picked"]));
+            (PreferencesViewModel prefs, _, InMemorySettingsStore store, _) = Create(temp: temp, folderPicks: new Queue<string?>(["/picked"]));
 
             await prefs.ChangeTempFolderCommand.ExecuteAsync(null);
 
@@ -104,7 +104,7 @@ namespace CtrDxEditor.Tests
             try
             {
                 TempLocations temp = TempLocation.Resolve(null, "data", _ => true);
-                var (prefs, editor, _, _) = Create(temp: temp, folderPicks: new Queue<string?>([empty]));
+                (PreferencesViewModel prefs, EditorViewModel editor, _, _) = Create(temp: temp, folderPicks: new Queue<string?>([empty]));
 
                 await prefs.ChangeContentPathCommand.ExecuteAsync(null);
 
@@ -122,7 +122,7 @@ namespace CtrDxEditor.Tests
         [Fact]
         public async Task DecorationDefaultsPersist()
         {
-            var (prefs, editor, store, _) = Create();
+            (PreferencesViewModel prefs, EditorViewModel editor, InMemorySettingsStore store, _) = Create();
 
             prefs.RememberDecoration = true;
             prefs.SelectedRopeSkin = prefs.RopeSkinOptions.First(o => o.Id == 3);
@@ -138,7 +138,7 @@ namespace CtrDxEditor.Tests
         [Fact]
         public void ResetCanvasRestoresDefaults()
         {
-            var (prefs, editor, _, _) = Create(new EditorSettings { GridSize = 4, SnapToGrid = true, ShowHitboxes = false });
+            (PreferencesViewModel prefs, EditorViewModel editor, _, _) = Create(new EditorSettings { GridSize = 4, SnapToGrid = true, ShowHitboxes = false });
 
             prefs.ResetCanvasCommand.Execute(null);
 

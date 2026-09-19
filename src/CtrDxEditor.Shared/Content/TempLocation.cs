@@ -30,13 +30,11 @@ namespace CtrDxEditor.Content
         public static TempLocations Resolve(string? configured, string defaultDataDir, Func<string, bool> isUsable)
         {
             string defaultRecovery = Path.Combine(defaultDataDir, RecoveryFileName);
-            if (string.IsNullOrWhiteSpace(configured))
-            {
-                return new(defaultRecovery, null, null, null, false);
-            }
-            return isUsable(configured)
-                ? new(Path.Combine(configured, RecoveryFileName), defaultRecovery, configured, configured, false)
-                : new(defaultRecovery, null, null, configured, true);
+            return string.IsNullOrWhiteSpace(configured)
+                ? new(defaultRecovery, null, null, null, false)
+                : isUsable(configured)
+                    ? new(Path.Combine(configured, RecoveryFileName), defaultRecovery, configured, configured, false)
+                    : new(defaultRecovery, null, null, configured, true);
         }
     }
 }

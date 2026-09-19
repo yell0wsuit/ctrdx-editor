@@ -160,6 +160,7 @@ namespace CtrDxEditor.Views
                 case EditorShortcut.ZoomOut:
                 case EditorShortcut.ZoomFit:
                 case EditorShortcut.Delete:
+                case EditorShortcut.Preferences:
                 case EditorShortcut.ToggleAnimationPreview:
                 default:
                     return false;

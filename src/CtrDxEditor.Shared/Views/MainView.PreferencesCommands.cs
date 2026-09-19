@@ -1,4 +1,4 @@
-using System.Linq;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 
 using Avalonia.Controls;
@@ -42,12 +42,12 @@ namespace CtrDxEditor.Views
             {
                 return null;
             }
-            var folders = await storage.OpenFolderPickerAsync(new FolderPickerOpenOptions
+            IReadOnlyList<IStorageFolder> folders = await storage.OpenFolderPickerAsync(new FolderPickerOpenOptions
             {
                 AllowMultiple = false,
                 Title = Localizer.Get("Dialog.Preferences.Paths.Change"),
             });
-            return folders.FirstOrDefault()?.TryGetLocalPath();
+            return folders.Count > 0 ? folders[0].TryGetLocalPath() : null;
         }
     }
 }

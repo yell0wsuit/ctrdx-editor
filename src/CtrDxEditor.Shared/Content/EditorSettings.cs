@@ -44,8 +44,6 @@ namespace CtrDxEditor.Content
         /// <summary>Grid size used until the user picks one; matches what new levels write into XML.</summary>
         public const int DefaultGridSize = 32;
 
-        private int _gridSize = DefaultGridSize;
-
         /// <summary>Stored theme name (<c>system</c>, <c>light</c>, <c>dark</c>); read through <see cref="Theme"/>.</summary>
         [JsonPropertyName("theme")]
         public string? ThemeName { get; set; }
@@ -62,9 +60,9 @@ namespace CtrDxEditor.Content
         [JsonPropertyName("gridSize")]
         public int GridSize
         {
-            get => _gridSize;
-            set => _gridSize = Math.Clamp(value, MinGridSize, MaxGridSize);
-        }
+            get;
+            set => field = Math.Clamp(value, MinGridSize, MaxGridSize);
+        } = DefaultGridSize;
 
         /// <summary>Whether moves and placements snap to the grid.</summary>
         [JsonPropertyName("snapToGrid")]

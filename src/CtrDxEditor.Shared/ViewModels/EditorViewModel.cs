@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
-using System.Threading;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 
@@ -45,7 +44,7 @@ namespace CtrDxEditor.ViewModels
         private readonly List<XElement> _clipboard = [];
         private HistoryState? _pendingUndoTransaction;
         private bool _syncingSelectedTreeItem;
-        private readonly SemaphoreSlim _settingsSaveGate = new(1, 1);
+        private Task _lastSettingsSave = Task.CompletedTask;
         private bool _applyingViewSettings;
 
         // Serialized level XML as of the last load/new/save. Null when no level is open. Compared against
@@ -450,13 +449,21 @@ namespace CtrDxEditor.ViewModels
         /// applies for this session.
         /// </summary>
         /// <returns>A task that completes when the save has finished or failed.</returns>
-        public async Task PersistSettingsAsync()
+        public Task PersistSettingsAsync()
         {
             if (Settings is not { } store)
             {
-                return;
+                return Task.CompletedTask;
             }
-            await _settingsSaveGate.WaitAsync();
+            // Each save waits out the one before it. Callers are on the UI thread, so the chain itself
+            // needs no lock.
+            _lastSettingsSave = SaveSettingsAfterAsync(_lastSettingsSave, store);
+            return _lastSettingsSave;
+        }
+
+        private async Task SaveSettingsAfterAsync(Task previous, ISettingsStore store)
+        {
+            await previous; // Never faults: every link catches its own failure.
             try
             {
                 await store.SaveAsync(CurrentSettingsSnapshot);
@@ -464,10 +471,6 @@ namespace CtrDxEditor.ViewModels
             catch (Exception ex)
             {
                 Console.WriteLine($"[CtrDx] Saving settings failed; the change applies for this session only.\n{ex}");
-            }
-            finally
-            {
-                _ = _settingsSaveGate.Release();
             }
         }
 

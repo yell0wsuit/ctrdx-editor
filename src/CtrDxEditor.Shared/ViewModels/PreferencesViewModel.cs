@@ -17,24 +17,16 @@ namespace CtrDxEditor.ViewModels
     /// Backs Edit ▸ Preferences. Every change applies and persists immediately; the snapshot it edits is
     /// the editor's own, so the menus and this dialog can never disagree.
     /// </summary>
-    public sealed partial class PreferencesViewModel : ViewModelBase
+    /// <param name="editor">The editor whose settings snapshot is edited.</param>
+    /// <param name="host">Platform and UI services.</param>
+    public sealed partial class PreferencesViewModel(EditorViewModel editor, PreferencesHost host) : ViewModelBase
     {
-        private readonly PreferencesHost _host;
-
-        /// <summary>Creates the view model over <paramref name="editor"/>'s settings.</summary>
-        /// <param name="editor">The editor whose settings snapshot is edited.</param>
-        /// <param name="host">Platform and UI services.</param>
-        public PreferencesViewModel(EditorViewModel editor, PreferencesHost host)
-        {
-            Editor = editor;
-            _host = host;
-            GridSizeText = editor.GridSize.ToString(CultureInfo.InvariantCulture);
-        }
+        private readonly PreferencesHost _host = host;
 
         private EditorSettings Snapshot => Editor.CurrentSettingsSnapshot;
 
         /// <summary>The editor whose toggles the Canvas section binds directly.</summary>
-        public EditorViewModel Editor { get; }
+        public EditorViewModel Editor { get; } = editor;
 
         /// <summary>Whether the desktop-only Paths section is shown.</summary>
         public bool ShowPaths => _host.TempLocations is not null;
@@ -74,7 +66,7 @@ namespace CtrDxEditor.ViewModels
         // ---- Canvas & grid ----
 
         /// <summary>The grid size box's text; valid values drive <see cref="EditorViewModel.GridSize"/>.</summary>
-        [ObservableProperty] public partial string GridSizeText { get; set; }
+        [ObservableProperty] public partial string GridSizeText { get; set; } = editor.GridSize.ToString(CultureInfo.InvariantCulture);
 
         /// <summary>Validation message for <see cref="GridSizeText"/>, empty when valid.</summary>
         [ObservableProperty] public partial string GridSizeError { get; set; } = string.Empty;
