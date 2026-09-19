@@ -31,7 +31,6 @@ namespace CtrDxEditor.Core.Tests
         {
             LevelDocument doc = LevelDocument.Parse(TwoPartLevel);
 
-            Assert.Equal(32, doc.GridSize);
             Assert.Equal(320, doc.Width);
             Assert.Equal(480, doc.Height);
             Assert.True(doc.TwoParts);

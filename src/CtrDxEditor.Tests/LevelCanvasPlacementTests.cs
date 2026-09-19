@@ -80,5 +80,52 @@ namespace CtrDxEditor.Tests
             Assert.Equal("pipe", created!.Type);
             Assert.Equal("0", created.GetAttr("angle"));
         }
+
+        /// <summary>Snapping uses the canvas grid size, ignoring the gridSize stored in the level XML.</summary>
+        [Fact]
+        public void DropSnapsToCanvasGridNotXmlGrid()
+        {
+            (int X, int Y)? placedAt = null;
+            LevelCanvas canvas = new()
+            {
+                // CreateNew writes gridSize="32" into the XML; the canvas says 10.
+                Document = LevelDocument.CreateNew(new LevelSettings(640, 480, 1.0f, false, false)),
+                View = ViewTransform.Identity,
+                SnapEnabled = true,
+                GridSize = 10,
+                PlaceAt = (_, x, y) =>
+                {
+                    placedAt = (x, y);
+                    return Placement.CreateObject(DescriptorTable.CtrObjects.For("star")!, x, y);
+                },
+            };
+
+            Assert.True(canvas.DropElement("star", new Point(13, 27)));
+
+            Assert.Equal((10, 30), placedAt);
+        }
+
+        /// <summary>A 1-unit grid snaps to whole units.</summary>
+        [Fact]
+        public void GridOfOneSnapsToWholeUnits()
+        {
+            (int X, int Y)? placedAt = null;
+            LevelCanvas canvas = new()
+            {
+                Document = LevelDocument.CreateNew(new LevelSettings(640, 480, 1.0f, false, false)),
+                View = ViewTransform.Identity,
+                SnapEnabled = true,
+                GridSize = 1,
+                PlaceAt = (_, x, y) =>
+                {
+                    placedAt = (x, y);
+                    return Placement.CreateObject(DescriptorTable.CtrObjects.For("star")!, x, y);
+                },
+            };
+
+            Assert.True(canvas.DropElement("star", new Point(13.4, 27.6)));
+
+            Assert.Equal((13, 28), placedAt);
+        }
     }
 }

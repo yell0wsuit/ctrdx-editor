@@ -70,17 +70,18 @@ namespace CtrDxEditor.Rendering
             return placed is not null;
         }
 
-        /// <summary>Rounds a level-space point to whole units, snapping to the grid when snapping is enabled.</summary>
+        /// <summary>Rounds a level-space point to whole units, snapping to the editor grid when snapping is enabled.</summary>
         /// <param name="levelPt">The point to snap, in level coordinates.</param>
         /// <returns>The snapped integer level coordinates.</returns>
         private (int X, int Y) Snap(Vec2 levelPt)
         {
             int x = (int)Math.Round(levelPt.X);
             int y = (int)Math.Round(levelPt.Y);
-            if (SnapEnabled && Document is { } d && d.GridSize > 0)
+            int grid = Math.Max(1, GridSize);
+            if (SnapEnabled && grid > 1)
             {
-                x = (int)Math.Round(levelPt.X / d.GridSize) * d.GridSize;
-                y = (int)Math.Round(levelPt.Y / d.GridSize) * d.GridSize;
+                x = (int)Math.Round(levelPt.X / grid) * grid;
+                y = (int)Math.Round(levelPt.Y / grid) * grid;
             }
             return (x, y);
         }

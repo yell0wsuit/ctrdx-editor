@@ -760,7 +760,7 @@ namespace CtrDxEditor.Rendering
                 context.DrawRectangle(null, _palette.LevelBorder,
                     new Rect(tl.X, tl.Y, br.X - tl.X, br.Y - tl.Y));
 
-                int grid = doc.GridSize > 0 ? doc.GridSize : 32;
+                int grid = GridStride.Compute(GridSize, v.Zoom);
                 for (int gx = 0; gx <= doc.Width; gx += grid)
                 {
                     Vec2 a = v.LevelToScreen(new Vec2(gx, 0));

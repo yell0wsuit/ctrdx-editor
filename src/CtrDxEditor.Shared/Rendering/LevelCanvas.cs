@@ -46,6 +46,10 @@ namespace CtrDxEditor.Rendering
         public static readonly StyledProperty<bool> RotationSnapEnabledProperty =
             AvaloniaProperty.Register<LevelCanvas, bool>(nameof(RotationSnapEnabled));
 
+        /// <summary>Avalonia property backing <see cref="GridSize"/>.</summary>
+        public static readonly StyledProperty<int> GridSizeProperty =
+            AvaloniaProperty.Register<LevelCanvas, int>(nameof(GridSize), EditorSettings.DefaultGridSize);
+
         /// <summary>Avalonia property backing <see cref="IsScrollActive"/>.</summary>
         public static readonly StyledProperty<bool> IsScrollActiveProperty =
             AvaloniaProperty.Register<LevelCanvas, bool>(nameof(IsScrollActive));
@@ -132,7 +136,7 @@ namespace CtrDxEditor.Rendering
             _ = SelectedObjectProperty.Changed.AddClassHandler<LevelCanvas>((canvas, _) => canvas.ClearLockedOutInteraction());
             _ = LockedObjectProperty.Changed.AddClassHandler<LevelCanvas>((canvas, _) => canvas.ClearLockedOutInteraction());
             AffectsRender<LevelCanvas>(
-                DocumentProperty, HiddenObjectsProperty, SpritesProperty, ViewProperty, SnapEnabledProperty,
+                DocumentProperty, HiddenObjectsProperty, SpritesProperty, ViewProperty, SnapEnabledProperty, GridSizeProperty,
                 SelectedObjectProperty, LockedObjectProperty,
                 ShowHitboxesProperty, ShowForceFieldsProperty, ShowMovementPathsProperty,
                 ActiveRopeSkinProperty, ActiveBackgroundProperty, ActiveCandySkinProperty,
@@ -164,6 +168,9 @@ namespace CtrDxEditor.Rendering
             get => GetValue(RotationSnapEnabledProperty);
             set => SetValue(RotationSnapEnabledProperty, value);
         }
+
+        /// <summary>Editor grid size in level units, for drawing and snapping. Independent of the level XML.</summary>
+        public int GridSize { get => GetValue(GridSizeProperty); set => SetValue(GridSizeProperty, value); }
 
         /// <summary>True while the view is being panned or zoomed, driving the scrollbar overlay's fade.</summary>
         public bool IsScrollActive { get => GetValue(IsScrollActiveProperty); private set => SetValue(IsScrollActiveProperty, value); }

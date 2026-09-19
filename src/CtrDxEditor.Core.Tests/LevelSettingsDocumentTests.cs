@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 
 using CtrDxEditor.Core.Document;
@@ -62,7 +63,6 @@ namespace CtrDxEditor.Core.Tests
                 </map>
                 """);
 
-            Assert.Equal(16, doc.GridSize);
             Assert.Equal(640, doc.Width);
             Assert.Equal(960, doc.Height);
             Assert.Equal(2f, doc.RopePhysicsSpeed);
@@ -95,7 +95,7 @@ namespace CtrDxEditor.Core.Tests
 
             LevelDocument doc = LevelDocument.CreateNew(s);
 
-            Assert.Equal(32, doc.GridSize);
+            Assert.Contains("gridSize=\"32\"", doc.Save(), StringComparison.Ordinal);
             Assert.Equal(640, doc.Width);
             Assert.Equal(480, doc.Height);
             Assert.True(doc.TwoParts);

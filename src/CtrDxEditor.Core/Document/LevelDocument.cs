@@ -104,9 +104,6 @@ namespace CtrDxEditor.Core.Document
         /// <summary>The gameDesign settings element, or null when the document has none.</summary>
         public XElement? GameDesignElement => GameDesign;
 
-        /// <summary>The level grid size in map units, defaulting to 32 when absent.</summary>
-        public int GridSize => ReadInt(SettingsMap, "gridSize", 32);
-
         /// <summary>The level width in map units.</summary>
         public int Width => ReadInt(SettingsMap, "width", 0);
 
