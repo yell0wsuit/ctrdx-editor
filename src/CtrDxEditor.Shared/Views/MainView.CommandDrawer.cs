@@ -147,6 +147,11 @@ namespace CtrDxEditor.Views
             CloseDrawerThen(() => LevelSettings_Click(sender, e));
         }
 
+        private void DrawerPreferences_Click(object? sender, RoutedEventArgs e)
+        {
+            CloseDrawerThen(() => Preferences_Click(sender, e));
+        }
+
         private void DrawerZoomIn_Click(object? sender, RoutedEventArgs e)
         {
             CloseDrawerThen(() => ZoomIn_Click(sender, e));

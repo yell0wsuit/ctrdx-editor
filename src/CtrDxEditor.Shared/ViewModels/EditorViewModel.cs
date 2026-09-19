@@ -88,6 +88,12 @@ namespace CtrDxEditor.ViewModels
         /// </summary>
         public bool CanSetDxLocation => Playtest is { RequiresLocation: true };
 
+        /// <summary>This session's temp locations; null on heads without a filesystem (browser).</summary>
+        public TempLocations? TempLocations { get; init; }
+
+        /// <summary>Whether this head checks for updates at startup.</summary>
+        public bool CanCheckForUpdates { get; init; }
+
         /// <summary>
         /// Re-reads <see cref="HasDxLocation"/> after the settings snapshot's path is written. The snapshot
         /// is a plain settings record rather than an observable, so the writer has to say when it changed.

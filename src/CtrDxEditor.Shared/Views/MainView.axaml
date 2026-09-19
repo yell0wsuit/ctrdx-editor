@@ -234,6 +234,17 @@
             <icons:MaterialIcon Kind="Cog" />
           </MenuItem.Icon>
         </MenuItem>
+        <MenuItem Click="Preferences_Click">
+          <MenuItem.Icon>
+            <icons:MaterialIcon Kind="Tune" />
+          </MenuItem.Icon>
+          <MenuItem.Header>
+            <Grid ColumnDefinitions="*,Auto" MinWidth="170">
+              <AccessText Grid.Column="0" Text="{loc:Tr Menu.Edit.Preferences}" VerticalAlignment="Center" />
+              <TextBlock Grid.Column="1" Text="{x:Static views:ShortcutHint.Preferences}" Opacity="0.6" Margin="24,0,0,0" VerticalAlignment="Center" />
+            </Grid>
+          </MenuItem.Header>
+        </MenuItem>
       </MenuItem>
       <MenuItem Header="{loc:Tr Menu.View}">
         <!-- Shortcut text lives in the header (KeyGesture can't render "Ctrl +"/"Ctrl 0"); the keys
@@ -964,6 +975,14 @@
                                       VerticalAlignment="Center" />
                   <TextBlock Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center"
                              Text="{loc:Tr Menu.Edit.LevelSettings, Plain=True}" />
+                </Grid>
+              </Button>
+              <Button Classes="drawerRow" Click="DrawerPreferences_Click">
+                <Grid ColumnDefinitions="Auto,*">
+                  <icons:MaterialIcon Grid.Column="0" Kind="Tune" Width="20" Height="20"
+                                      VerticalAlignment="Center" />
+                  <TextBlock Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center"
+                             Text="{loc:Tr Menu.Edit.Preferences, Plain=True}" />
                 </Grid>
               </Button>
             </StackPanel>

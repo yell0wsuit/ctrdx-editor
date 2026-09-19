@@ -59,6 +59,9 @@ namespace CtrDxEditor.Views
         /// <summary>Delete the selected object.</summary>
         Delete,
 
+        /// <summary>Open Preferences.</summary>
+        Preferences,
+
         /// <summary>Toggle live animation preview.</summary>
         ToggleAnimationPreview,
     }
@@ -113,6 +116,7 @@ namespace CtrDxEditor.Views
                 Key.OemPlus or Key.Add => EditorShortcut.ZoomIn,
                 Key.OemMinus or Key.Subtract => EditorShortcut.ZoomOut,
                 Key.D0 or Key.NumPad0 => EditorShortcut.ZoomFit,
+                Key.OemComma when !shift => EditorShortcut.Preferences,
                 _ => EditorShortcut.None,
             };
 #pragma warning restore IDE0072

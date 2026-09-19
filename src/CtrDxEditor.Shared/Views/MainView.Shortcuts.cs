@@ -114,6 +114,9 @@ namespace CtrDxEditor.Views
                 case EditorShortcut.Paste when DataContext is EditorViewModel { CanPaste: true } pasteVm:
                     Paste_Click(pasteVm, new RoutedEventArgs());
                     return true;
+                case EditorShortcut.Preferences when DataContext is EditorViewModel:
+                    Preferences_Click(this, new RoutedEventArgs());
+                    return true;
                 case EditorShortcut.ZoomIn when DataContext is EditorViewModel { HasDocument: true }:
                     this.FindControl<LevelCanvas>("Canvas")!.ZoomBy(1.2);
                     return true;

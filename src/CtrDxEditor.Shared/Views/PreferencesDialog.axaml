@@ -1,0 +1,186 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:CtrDxEditor.ViewModels"
+             xmlns:loc="using:CtrDxEditor.Localization"
+             xmlns:dlgconv="using:CtrDxEditor.Converters"
+             xmlns:ctrl="using:CtrDxEditor.Controls"
+             x:Class="CtrDxEditor.Views.PreferencesDialog"
+             x:DataType="vm:PreferencesViewModel">
+
+  <UserControl.Styles>
+    <Style Selector="TextBlock.sectionHeader">
+      <Setter Property="FontSize" Value="15" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Margin" Value="0,8,0,4" />
+    </Style>
+    <Style Selector="TextBlock.hint">
+      <Setter Property="Opacity" Value="0.7" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="FontSize" Value="12" />
+    </Style>
+    <Style Selector="TextBlock.path">
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="FontFamily" Value="avares://CtrDxEditor.Shared/Assets/Fonts/RobotoMono-Regular.ttf#Roboto Mono" />
+    </Style>
+    <Style Selector="TextBlock.error">
+      <Setter Property="Foreground" Value="{DynamicResource EditorBrush.DangerText}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="FontSize" Value="12" />
+    </Style>
+  </UserControl.Styles>
+
+  <Grid Margin="24" RowDefinitions="Auto,Auto,*,Auto"
+        Width="{Binding $parent[TopLevel].Bounds.Width,
+                Converter={x:Static dlgconv:DialogSizeConverter.Clamp}, ConverterParameter=720}"
+        MaxHeight="{Binding $parent[TopLevel].Bounds.Height,
+                    Converter={x:Static dlgconv:DialogSizeConverter.Clamp}, ConverterParameter=640}">
+    <TextBlock Grid.Row="0" Text="{loc:Tr Dialog.Preferences.Title}"
+               FontSize="18" FontWeight="SemiBold" Margin="0,0,0,12" />
+
+    <Border Grid.Row="1" IsVisible="{Binding RestartRequired}" Padding="10,6" Margin="0,0,0,8"
+            CornerRadius="4" Background="{DynamicResource EditorBrush.WarningLow}">
+      <TextBlock Text="{loc:Tr Dialog.Preferences.RestartRequired}" TextWrapping="Wrap" />
+    </Border>
+
+    <Grid Grid.Row="2" ColumnDefinitions="Auto,*">
+      <ListBox x:Name="SectionRail" Grid.Column="0" Width="170" Margin="0,0,16,0"
+               SelectionChanged="SectionRail_SelectionChanged">
+        <ListBoxItem Tag="AppearanceSection" Content="{loc:Tr Dialog.Preferences.Section.Appearance}" />
+        <ListBoxItem Tag="CanvasSection" Content="{loc:Tr Dialog.Preferences.Section.Canvas}" />
+        <ListBoxItem Tag="PathsSection" Content="{loc:Tr Dialog.Preferences.Section.Paths}"
+                     IsVisible="{Binding ShowPaths}" />
+        <ListBoxItem Tag="RecoverySection" Content="{loc:Tr Dialog.Preferences.Section.Recovery}" />
+        <ListBoxItem Tag="NewLevelsSection" Content="{loc:Tr Dialog.Preferences.Section.NewLevels}" />
+      </ListBox>
+
+      <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="10">
+
+          <!-- Appearance -->
+          <StackPanel x:Name="AppearanceSection" Spacing="6">
+            <DockPanel>
+              <Button DockPanel.Dock="Right" Command="{Binding ResetAppearanceCommand}"
+                      Content="{loc:Tr Dialog.Preferences.Reset}" />
+              <TextBlock Classes="sectionHeader" Text="{loc:Tr Dialog.Preferences.Section.Appearance}" />
+            </DockPanel>
+            <TextBlock Text="{loc:Tr Dialog.Preferences.Theme}" />
+            <ComboBox SelectedIndex="{Binding ThemeIndex, Mode=TwoWay}" MinWidth="200">
+              <ComboBoxItem Content="{loc:Tr Dialog.Preferences.Theme.System}" />
+              <ComboBoxItem Content="{loc:Tr Dialog.Preferences.Theme.Light}" />
+              <ComboBoxItem Content="{loc:Tr Dialog.Preferences.Theme.Dark}" />
+            </ComboBox>
+          </StackPanel>
+
+          <Separator />
+
+          <!-- Canvas & Grid -->
+          <StackPanel x:Name="CanvasSection" Spacing="6">
+            <DockPanel>
+              <Button DockPanel.Dock="Right" Command="{Binding ResetCanvasCommand}"
+                      Content="{loc:Tr Dialog.Preferences.Reset}" />
+              <TextBlock Classes="sectionHeader" Text="{loc:Tr Dialog.Preferences.Section.Canvas}" />
+            </DockPanel>
+            <TextBlock Text="{loc:Tr Dialog.Preferences.GridSize}" />
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <ctrl:NumericTextBox Minimum="1" Maximum="256" Width="80"
+                                   Text="{Binding GridSizeText, Mode=TwoWay}" />
+              <Button Content="8" Tag="8" Click="Preset_Click" />
+              <Button Content="16" Tag="16" Click="Preset_Click" />
+              <Button Content="32" Tag="32" Click="Preset_Click" />
+              <Button Content="64" Tag="64" Click="Preset_Click" />
+            </StackPanel>
+            <TextBlock Classes="error" Text="{Binding GridSizeError}" IsVisible="{Binding HasGridSizeError}" />
+            <TextBlock Classes="hint" Text="{loc:Tr Dialog.Preferences.GridSize.Hint}" />
+            <CheckBox IsChecked="{Binding Editor.SnapEnabled, Mode=TwoWay}"
+                      Content="{loc:Tr Menu.Edit.SnapToGrid, Plain=True}" />
+            <CheckBox IsChecked="{Binding Editor.RotationSnapEnabled, Mode=TwoWay}"
+                      Content="{loc:Tr Menu.Edit.SnapRotation, Plain=True}" />
+            <CheckBox IsChecked="{Binding Editor.ShowHitboxes, Mode=TwoWay}"
+                      Content="{loc:Tr Menu.View.ShowHitboxes, Plain=True}" />
+            <CheckBox IsChecked="{Binding Editor.ShowForceFields, Mode=TwoWay}"
+                      Content="{loc:Tr Menu.View.ShowForceFields, Plain=True}" />
+            <CheckBox IsChecked="{Binding Editor.ShowMovementPaths, Mode=TwoWay}"
+                      Content="{loc:Tr Menu.View.ShowMovementPaths, Plain=True}" />
+          </StackPanel>
+
+          <Separator IsVisible="{Binding ShowPaths}" />
+
+          <!-- Paths (desktop) -->
+          <StackPanel x:Name="PathsSection" Spacing="6" IsVisible="{Binding ShowPaths}">
+            <TextBlock Classes="sectionHeader" Text="{loc:Tr Dialog.Preferences.Section.Paths}" />
+
+            <TextBlock Text="{loc:Tr Dialog.Preferences.Paths.TempFolder}" />
+            <TextBlock Text="{Binding TempFolderDisplay}" Classes="path" />
+            <TextBlock Classes="error" Text="{loc:Tr Dialog.Preferences.Paths.TempFolder.Unavailable}"
+                       IsVisible="{Binding TempFolderUnavailable}" />
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <Button Command="{Binding ChangeTempFolderCommand}" Content="{loc:Tr Dialog.Preferences.Paths.Change}" />
+              <Button Command="{Binding ResetTempFolderCommand}" Content="{loc:Tr Dialog.Preferences.Paths.UseDefault}" />
+            </StackPanel>
+            <TextBlock Classes="hint" Text="{loc:Tr Dialog.Preferences.Paths.TempFolder.Hint}" />
+
+            <TextBlock Text="{loc:Tr Dialog.Preferences.Paths.Content}" Margin="0,6,0,0" />
+            <TextBlock Text="{Binding ContentPathDisplay}" Classes="path" />
+            <TextBlock Classes="error" Text="{Binding ContentPathError}" IsVisible="{Binding HasContentPathError}" />
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <Button Command="{Binding ChangeContentPathCommand}" Content="{loc:Tr Dialog.Preferences.Paths.Change}" />
+              <Button Command="{Binding ResetContentPathCommand}" Content="{loc:Tr Dialog.Preferences.Paths.UseDefault}" />
+            </StackPanel>
+
+            <StackPanel Spacing="6" Margin="0,6,0,0" IsVisible="{Binding Editor.CanSetDxLocation}">
+              <TextBlock Text="{loc:Tr Dialog.Preferences.Paths.Dx}" />
+              <TextBlock Text="{Binding DxPathDisplay}" Classes="path" />
+              <Button Command="{Binding ChangeDxPathCommand}" Content="{loc:Tr Dialog.Preferences.Paths.Change}" />
+            </StackPanel>
+          </StackPanel>
+
+          <Separator />
+
+          <!-- Recovery & Updates -->
+          <StackPanel x:Name="RecoverySection" Spacing="6">
+            <DockPanel>
+              <Button DockPanel.Dock="Right" Command="{Binding ResetRecoveryCommand}"
+                      Content="{loc:Tr Dialog.Preferences.Reset}" />
+              <TextBlock Classes="sectionHeader" Text="{loc:Tr Dialog.Preferences.Section.Recovery}" />
+            </DockPanel>
+            <CheckBox IsChecked="{Binding RecoveryEnabled, Mode=TwoWay}"
+                      Content="{loc:Tr Dialog.Preferences.Recovery}" />
+            <CheckBox IsChecked="{Binding CheckForUpdates, Mode=TwoWay}" IsVisible="{Binding ShowUpdateToggle}"
+                      Content="{loc:Tr Dialog.Preferences.Updates}" />
+          </StackPanel>
+
+          <Separator />
+
+          <!-- New Levels -->
+          <StackPanel x:Name="NewLevelsSection" Spacing="6">
+            <DockPanel>
+              <Button DockPanel.Dock="Right" Command="{Binding ResetNewLevelsCommand}"
+                      Content="{loc:Tr Dialog.Preferences.Reset}" />
+              <TextBlock Classes="sectionHeader" Text="{loc:Tr Dialog.Preferences.Section.NewLevels}" />
+            </DockPanel>
+            <CheckBox IsChecked="{Binding RememberDecoration, Mode=TwoWay}"
+                      Content="{loc:Tr Dialog.Preferences.NewLevels.Remember}" />
+            <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="6" ColumnSpacing="12">
+              <TextBlock Grid.Row="0" Text="{loc:Tr Dialog.Preferences.NewLevels.RopeSkin}" VerticalAlignment="Center" />
+              <ComboBox Grid.Row="0" Grid.Column="1" MinWidth="200" ItemsSource="{Binding RopeSkinOptions}"
+                        SelectedItem="{Binding SelectedRopeSkin, Mode=TwoWay}" DisplayMemberBinding="{Binding Label}" />
+              <TextBlock Grid.Row="1" Text="{loc:Tr Dialog.Preferences.NewLevels.Background}" VerticalAlignment="Center" />
+              <ComboBox Grid.Row="1" Grid.Column="1" MinWidth="200" ItemsSource="{Binding BackgroundOptions}"
+                        SelectedItem="{Binding SelectedBackground, Mode=TwoWay}" DisplayMemberBinding="{Binding Label}" />
+              <TextBlock Grid.Row="2" Text="{loc:Tr Dialog.Preferences.NewLevels.CandySkin}" VerticalAlignment="Center" />
+              <ComboBox Grid.Row="2" Grid.Column="1" MinWidth="200" ItemsSource="{Binding CandySkinOptions}"
+                        SelectedItem="{Binding SelectedCandySkin, Mode=TwoWay}" DisplayMemberBinding="{Binding Label}" />
+              <TextBlock Grid.Row="3" Text="{loc:Tr Dialog.Preferences.NewLevels.OmNomSupport}" VerticalAlignment="Center" />
+              <ComboBox Grid.Row="3" Grid.Column="1" MinWidth="200" ItemsSource="{Binding OmNomSupportOptions}"
+                        SelectedItem="{Binding SelectedOmNomSupport, Mode=TwoWay}" DisplayMemberBinding="{Binding Label}" />
+            </Grid>
+          </StackPanel>
+
+        </StackPanel>
+      </ScrollViewer>
+    </Grid>
+
+    <Button Grid.Row="3" HorizontalAlignment="Right" Margin="0,16,0,0"
+            Content="{loc:Tr Dialog.Preferences.Close}" Click="Close_Click" IsDefault="True" />
+  </Grid>
+</UserControl>

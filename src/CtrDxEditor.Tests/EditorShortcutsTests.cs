@@ -30,6 +30,7 @@ namespace CtrDxEditor.Tests
         [InlineData(Key.Subtract, KeyModifiers.Control, EditorShortcut.ZoomOut)]
         [InlineData(Key.D0, KeyModifiers.Control, EditorShortcut.ZoomFit)]
         [InlineData(Key.NumPad0, KeyModifiers.Control, EditorShortcut.ZoomFit)]
+        [InlineData(Key.OemComma, KeyModifiers.Control, EditorShortcut.Preferences)]
         public void ResolveCommandMapsChords(Key key, KeyModifiers modifiers, EditorShortcut expected)
         {
             Assert.Equal(expected, EditorShortcuts.ResolveCommand(key, modifiers, KeyModifiers.Control, isMacOS: false, dialogOpen: false));

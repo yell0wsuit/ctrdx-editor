@@ -299,7 +299,11 @@ namespace CtrDxEditor
                 await Task.Run(sprites.PreloadAsync);
                 EditorSettings initial = await _startup.Settings.LoadAsync();
                 EditorViewModel editor = new(
-                    sprites, _startup.Settings, initial, _startup.Playtest, _startup.Attention, _startup.Recovery);
+                    sprites, _startup.Settings, initial, _startup.Playtest, _startup.Attention, _startup.Recovery)
+                {
+                    TempLocations = _startup.TempLocations,
+                    CanCheckForUpdates = _startup.CheckForUpdate is not null,
+                };
                 editor.InitializeDecorationFromSettings();
                 editor.ApplyViewSettings();
                 root.DataContext = editor;

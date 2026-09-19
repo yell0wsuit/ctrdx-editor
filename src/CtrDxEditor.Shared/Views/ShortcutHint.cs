@@ -58,6 +58,9 @@ namespace CtrDxEditor.Views
         /// <summary>Localized platform shortcut text for pasting.</summary>
         public static string Paste { get; } = $"{Mod} V";
 
+        /// <summary>Localized platform shortcut text for opening Preferences.</summary>
+        public static string Preferences { get; } = $"{Mod} ,";
+
         /// <summary>Localized platform shortcut text for deleting the selected object.</summary>
         public static string Delete { get; } = "Delete";
 
