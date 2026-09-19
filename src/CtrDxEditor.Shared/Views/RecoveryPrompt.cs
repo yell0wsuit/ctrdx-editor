@@ -20,7 +20,9 @@ namespace CtrDxEditor.Views
         /// <param name="vm">The editor that receives a restored level.</param>
         public static async Task RunAsync(EditorViewModel vm)
         {
-            if (vm.Recovery is not { } store || await store.LoadAsync() is not { } snapshot)
+            if (!vm.CurrentSettingsSnapshot.RecoveryEnabled
+                || vm.Recovery is not { } store
+                || await store.LoadAsync() is not { } snapshot)
             {
                 return;
             }

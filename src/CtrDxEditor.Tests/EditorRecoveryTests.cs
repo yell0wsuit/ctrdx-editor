@@ -228,5 +228,51 @@ namespace CtrDxEditor.Tests
             Assert.False(await vm.TryCaptureRecoveryAsync(null));
             await vm.ClearRecoveryAsync();
         }
+
+        /// <summary>With recovery switched off, edits are never snapshotted.</summary>
+        [Fact]
+        public async Task DisabledRecoveryWritesNothing()
+        {
+            InMemoryRecoveryStore store = new();
+            EditorViewModel vm = new(
+                new SpriteCache(new EmptyContentStore()), initial: new EditorSettings { RecoveryEnabled = false }, recovery: store);
+            vm.LoadLevelXml(Level);
+            Edit(vm);
+
+            Assert.False(await vm.TryCaptureRecoveryAsync("level.xml"));
+            Assert.Equal(0, store.SaveCount);
+        }
+
+        /// <summary>Switching recovery off clears the stored snapshot and persists the choice.</summary>
+        [Fact]
+        public async Task DisablingRecoveryClearsSnapshotAndPersists()
+        {
+            InMemoryRecoveryStore store = new();
+            InMemorySettingsStore settings = new();
+            EditorViewModel vm = new(new SpriteCache(new EmptyContentStore()), settings, recovery: store);
+            vm.LoadLevelXml(Level);
+            Edit(vm);
+            Assert.True(await vm.TryCaptureRecoveryAsync("level.xml"));
+
+            await vm.SetRecoveryEnabledAsync(false);
+
+            Assert.Null(store.Stored);
+            Assert.False(settings.Saved!.RecoveryEnabled);
+        }
+
+        /// <summary>Switching it back on resumes capture.</summary>
+        [Fact]
+        public async Task ReenablingRecoveryResumesCapture()
+        {
+            InMemoryRecoveryStore store = new();
+            EditorViewModel vm = new(
+                new SpriteCache(new EmptyContentStore()), initial: new EditorSettings { RecoveryEnabled = false }, recovery: store);
+            vm.LoadLevelXml(Level);
+            Edit(vm);
+
+            await vm.SetRecoveryEnabledAsync(true);
+
+            Assert.True(await vm.TryCaptureRecoveryAsync("level.xml"));
+        }
     }
 }

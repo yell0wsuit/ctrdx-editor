@@ -39,7 +39,7 @@ namespace CtrDxEditor.ViewModels
 
         private async Task<bool> CaptureRecoveryAsync(string? fileName)
         {
-            if (Recovery is null || ToXml() is not { } xml)
+            if (Recovery is null || !CurrentSettingsSnapshot.RecoveryEnabled || ToXml() is not { } xml)
             {
                 return false;
             }
@@ -72,6 +72,34 @@ namespace CtrDxEditor.ViewModels
             });
             _lastRecoveryXml = xml;
             return true;
+        }
+
+        /// <summary>
+        /// Turns unsaved-work capture on or off and persists the choice. Turning it off also clears the
+        /// stored snapshot, so a stale one is never offered at a later launch.
+        /// </summary>
+        /// <param name="enabled">Whether capture should run.</param>
+        /// <returns>A task that completes once the choice is saved and, when disabling, the slot is cleared.</returns>
+        public async Task SetRecoveryEnabledAsync(bool enabled)
+        {
+            CurrentSettingsSnapshot.RecoveryEnabled = enabled;
+            await PersistSettingsAsync();
+            if (enabled || Recovery is not { } store)
+            {
+                return;
+            }
+
+            // A capture already in flight could land after the clear and resurrect the snapshot.
+            try
+            {
+                await _pendingRecoveryCapture;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"[CtrDx] Pending recovery capture failed while disabling recovery.\n{ex}");
+            }
+            _lastRecoveryXml = null;
+            await store.ClearAsync();
         }
 
         /// <summary>Empties the recovery slot, after a save or when the user discards a recovered level.</summary>

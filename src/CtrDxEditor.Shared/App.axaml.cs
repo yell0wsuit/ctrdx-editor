@@ -245,7 +245,9 @@ namespace CtrDxEditor
         {
             try
             {
-                if (_startup.CheckForUpdate is { } check && await check())
+                if (_startup.CheckForUpdate is { } check
+                    && (await _startup.Settings.LoadAsync()).CheckForUpdates
+                    && await check())
                 {
                     await UpdatePrompt.ShowAsync(root);
                 }
