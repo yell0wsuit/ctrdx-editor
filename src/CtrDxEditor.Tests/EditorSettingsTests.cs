@@ -60,5 +60,65 @@ namespace CtrDxEditor.Tests
 
             Assert.Equal("/Applications/CutTheRopeDX.app", loaded?.DxExecutablePath);
         }
+
+        /// <summary>A settings file written before Preferences existed loads with today's behavior.</summary>
+        [Fact]
+        public void OldSettingsJsonLoadsWithBehaviorPreservingDefaults()
+        {
+            EditorSettings s = JsonSerializer.Deserialize(
+                """{"contentPath":"/c","ropeSkin":3}""", AppJsonContext.Default.EditorSettings)!;
+
+            Assert.Equal("/c", s.ContentPath);
+            Assert.Equal(3, s.RopeSkin);
+            Assert.Equal(AppTheme.Dark, s.Theme);
+            Assert.Equal(32, s.GridSize);
+            Assert.False(s.SnapToGrid);
+            Assert.False(s.SnapRotation);
+            Assert.True(s.ShowHitboxes);
+            Assert.True(s.ShowForceFields);
+            Assert.True(s.ShowMovementPaths);
+            Assert.Null(s.TempFolder);
+            Assert.True(s.RecoveryEnabled);
+            Assert.True(s.CheckForUpdates);
+        }
+
+        /// <summary>Theme is stored as a lowercase string and round-trips.</summary>
+        [Theory]
+        [InlineData(AppTheme.System, "system")]
+        [InlineData(AppTheme.Light, "light")]
+        [InlineData(AppTheme.Dark, "dark")]
+        public void ThemeRoundTripsAsLowercaseString(AppTheme theme, string expected)
+        {
+            string json = JsonSerializer.Serialize(new EditorSettings { Theme = theme }, AppJsonContext.Default.EditorSettings);
+
+            Assert.Contains($"\"theme\": \"{expected}\"", json, StringComparison.Ordinal);
+            Assert.Equal(theme, JsonSerializer.Deserialize(json, AppJsonContext.Default.EditorSettings)!.Theme);
+        }
+
+        /// <summary>An unrecognized theme falls back to dark without discarding the rest of the file.</summary>
+        [Fact]
+        public void UnknownThemeFallsBackToDarkAndKeepsOtherFields()
+        {
+            EditorSettings s = JsonSerializer.Deserialize(
+                """{"theme":"sepia","contentPath":"/keep"}""", AppJsonContext.Default.EditorSettings)!;
+
+            Assert.Equal(AppTheme.Dark, s.Theme);
+            Assert.Equal("/keep", s.ContentPath);
+        }
+
+        /// <summary>Hand-edited grid sizes outside 1..256 are clamped rather than rejected.</summary>
+        [Theory]
+        [InlineData(0, 1)]
+        [InlineData(-5, 1)]
+        [InlineData(1, 1)]
+        [InlineData(256, 256)]
+        [InlineData(999, 256)]
+        public void GridSizeIsClamped(int stored, int expected)
+        {
+            EditorSettings s = JsonSerializer.Deserialize(
+                $$"""{"gridSize":{{stored}}}""", AppJsonContext.Default.EditorSettings)!;
+
+            Assert.Equal(expected, s.GridSize);
+        }
     }
 }
