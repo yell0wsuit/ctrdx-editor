@@ -576,7 +576,8 @@ namespace CtrDxEditor.ViewModels
                 (float)(GravityY ?? (decimal)LevelGravity.DefaultY));
         }
 
-        private static RopeSkinOption[] BuildRopeSkinOptions()
+        /// <summary>Default + skins 2..9 + Random, labelled from localization.</summary>
+        public static RopeSkinOption[] BuildRopeSkinOptions()
         {
             List<RopeSkinOption> list = [new(0, Localizer.Get("Dialog.LevelSettings.RopeSkin.Default"))];
             for (int i = 1; i < RopePalette.SkinCount; i++)
@@ -588,7 +589,7 @@ namespace CtrDxEditor.ViewModels
         }
 
         /// <summary>Blank + bgr_01..bgr_17 (the game's box backgrounds) + Random, labelled from localization.</summary>
-        private static BackgroundOption[] BuildBackgroundOptions()
+        public static BackgroundOption[] BuildBackgroundOptions()
         {
             List<BackgroundOption> list = [new(0, Localizer.Get("Dialog.LevelSettings.Background.Blank"))];
             for (int i = 1; i <= BackgroundCount; i++)
@@ -600,7 +601,7 @@ namespace CtrDxEditor.ViewModels
         }
 
         /// <summary>Candy 1..52 (the game's candy skins, ids 0..51) + Random, labelled from localization.</summary>
-        private static CandySkinOption[] BuildCandySkinOptions()
+        public static CandySkinOption[] BuildCandySkinOptions()
         {
             List<CandySkinOption> list = [];
             for (int i = 0; i < CandySkins.Count; i++)
@@ -612,7 +613,7 @@ namespace CtrDxEditor.ViewModels
         }
 
         /// <summary>Platform 1..17 (the game's char_supports frames, ids 0..16) + Random, labelled from localization.</summary>
-        private static OmNomSupportOption[] BuildOmNomSupportOptions()
+        public static OmNomSupportOption[] BuildOmNomSupportOptions()
         {
             List<OmNomSupportOption> list = [];
             for (int i = 0; i < OmNomSupportCount; i++)
