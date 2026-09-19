@@ -46,6 +46,13 @@ namespace CtrDxEditor.Startup
         public IRecoveryStore? Recovery { get; init; }
 
         /// <summary>
+        /// Where this session keeps recovery and playtest files, as resolved from the temp-folder
+        /// preference. Null on heads without a filesystem (the browser), which hides the Paths section of
+        /// Preferences.
+        /// </summary>
+        public TempLocations? TempLocations { get; init; }
+
+        /// <summary>
         /// Reports whether a newer release has been published, offering the user the release page at
         /// startup. Null where the head is not user-updatable (the browser, which always loads the
         /// deployed build), which skips the check entirely.

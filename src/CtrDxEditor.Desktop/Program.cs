@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 
 using Avalonia;
 
@@ -25,22 +26,31 @@ namespace CtrDxEditor.Desktop
         {
             const string spriteExt = ".png";
 
+            FileSettingsStore settings = new(ContentRoot.SettingsPath);
+            TempLocations temp = TempLocation.Resolve(
+                settings.LoadAsync().GetAwaiter().GetResult().TempFolder,
+                UserDataDirectory.Current,
+                dir => Directory.Exists(dir) && UserDataDirectory.IsWritable(dir));
+
             // Clear playtest temp directories left behind by editor sessions that never shut down
             // cleanly, or that quit while a game was still playing. Directories owned by a live
-            // process (a second editor instance) are spared.
+            // process (a second editor instance) are spared. Both roots, since the folder may have moved.
             PlaytestTempStore.SweepStale();
-
-            FileSettingsStore settings = new(ContentRoot.SettingsPath);
+            if (temp.PlaytestRoot is { } playtestRoot)
+            {
+                PlaytestTempStore.SweepStale(playtestRoot);
+            }
             PlatformStartup startup = new()
             {
                 Settings = settings,
-                Recovery = new FileRecoveryStore(ContentRoot.RecoveryPath),
+                Recovery = new FileRecoveryStore(temp.RecoveryPath, temp.RecoveryFallbackPath),
                 Installer = new FolderContentInstaller(ContentRoot.DefaultContentDir, spriteExt),
                 InstalledStore = () => new FolderContentStore(ContentRoot.DefaultContentDir),
                 SpriteImageExtension = spriteExt,
                 DownloadSizeLabel = "310 MB",
                 ManualDownloadUrl = ContentDownloader.AssetsUrl,
-                Playtest = new ProcessPlaytestLauncher(),
+                Playtest = new ProcessPlaytestLauncher(temp.PlaytestRoot),
+                TempLocations = temp,
                 Attention = new NativeUserAttention(),
                 CheckForUpdate = () => GitHubUpdateChecker.IsUpdateAvailableAsync(AppVersion.Display),
                 RepointContentLocation = async () =>

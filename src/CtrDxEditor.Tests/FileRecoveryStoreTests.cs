@@ -113,5 +113,52 @@ namespace CtrDxEditor.Tests
             }
             finally { Directory.Delete(dir, recursive: true); }
         }
+
+        /// <summary>After the folder moves, a snapshot left at the old location is still offered, and clearing removes both.</summary>
+        [Fact]
+        public async Task LoadsFromFallbackAndClearsBoth()
+        {
+            string dir = Directory.CreateTempSubdirectory("ctrdx-recovery-").FullName;
+            try
+            {
+                string oldPath = Path.Combine(dir, "old", "recovery.json");
+                string newPath = Path.Combine(dir, "new", "recovery.json");
+                await new FileRecoveryStore(oldPath).SaveAsync(Sample("<map/>"));
+                FileRecoveryStore store = new(newPath, oldPath);
+
+                RecoverySnapshot? loaded = await store.LoadAsync();
+                await store.ClearAsync();
+
+                Assert.Equal("<map/>", loaded?.Xml);
+                Assert.False(File.Exists(oldPath));
+                Assert.False(File.Exists(newPath));
+            }
+            finally
+            {
+                Directory.Delete(dir, recursive: true);
+            }
+        }
+
+        /// <summary>The primary location wins when both hold a snapshot.</summary>
+        [Fact]
+        public async Task PrimaryWinsOverFallback()
+        {
+            string dir = Directory.CreateTempSubdirectory("ctrdx-recovery-").FullName;
+            try
+            {
+                string oldPath = Path.Combine(dir, "old.json");
+                string newPath = Path.Combine(dir, "new.json");
+                await new FileRecoveryStore(oldPath).SaveAsync(Sample("<old/>"));
+                await new FileRecoveryStore(newPath).SaveAsync(Sample("<new/>"));
+
+                RecoverySnapshot? loaded = await new FileRecoveryStore(newPath, oldPath).LoadAsync();
+
+                Assert.Equal("<new/>", loaded?.Xml);
+            }
+            finally
+            {
+                Directory.Delete(dir, recursive: true);
+            }
+        }
     }
 }
