@@ -87,6 +87,18 @@ namespace CtrDxEditor
             }
             _started = true;
 
+            // Before any dialog appears, so content setup and recovery prompts open in the chosen theme.
+            // App.axaml's Dark stays the pre-load default, so the common case never flashes. A separate
+            // load from TryShowEditorAsync's on purpose: content repointing may rewrite the file between them.
+            try
+            {
+                ThemeSelection.Apply((await _startup.Settings.LoadAsync()).Theme);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"[CtrDx] Could not read the theme preference; keeping dark.\n{ex}");
+            }
+
             // Deliberately not awaited: nothing here needs the result, and the import it triggers should
             // overlap the content resolve and sprite preload below rather than delay them.
             _ = WarmUpFilePickerAsync(root);
