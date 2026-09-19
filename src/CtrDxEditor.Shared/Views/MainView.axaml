@@ -359,6 +359,7 @@
                             View="{Binding View, Mode=TwoWay}"
                             SnapEnabled="{Binding SnapEnabled}"
                             RotationSnapEnabled="{Binding RotationSnapEnabled}"
+                            GridSize="{Binding GridSize}"
                             ShowHitboxes="{Binding ShowHitboxes}"
                             ShowForceFields="{Binding ShowForceFields}"
                             ShowMovementPaths="{Binding ShowMovementPaths}"

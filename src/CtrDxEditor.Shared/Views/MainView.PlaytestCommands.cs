@@ -218,10 +218,7 @@ namespace CtrDxEditor.Views
 
             vm.CurrentSettingsSnapshot.DxExecutablePath = path;
             vm.NotifyDxLocationChanged();
-            if (vm.Settings is { } store)
-            {
-                await store.SaveAsync(vm.CurrentSettingsSnapshot);
-            }
+            await vm.PersistSettingsAsync();
             return path;
         }
 

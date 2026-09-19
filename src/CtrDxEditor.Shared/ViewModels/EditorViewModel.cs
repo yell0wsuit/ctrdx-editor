@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 
@@ -44,6 +45,8 @@ namespace CtrDxEditor.ViewModels
         private readonly List<XElement> _clipboard = [];
         private HistoryState? _pendingUndoTransaction;
         private bool _syncingSelectedTreeItem;
+        private readonly SemaphoreSlim _settingsSaveGate = new(1, 1);
+        private bool _applyingViewSettings;
 
         // Serialized level XML as of the last load/new/save. Null when no level is open. Compared against
         // the live document to detect unsaved changes (see IsModified); reusing ToXml keeps the comparison
@@ -116,6 +119,9 @@ namespace CtrDxEditor.ViewModels
         [ObservableProperty] public partial bool ShowHitboxes { get; set; } = true;
         [ObservableProperty] public partial bool ShowForceFields { get; set; } = true;
         [ObservableProperty] public partial bool ShowMovementPaths { get; set; } = true;
+
+        /// <summary>Editor grid size in level units (drawing and snapping); never written to level XML.</summary>
+        [ObservableProperty] public partial int GridSize { get; set; } = EditorSettings.DefaultGridSize;
         [ObservableProperty] public partial int ActiveRopeSkin { get; set; }
         [ObservableProperty] public partial int ActiveBackground { get; set; }
         [ObservableProperty] public partial int ActiveCandySkin { get; set; }
@@ -411,6 +417,83 @@ namespace CtrDxEditor.ViewModels
             ActiveCandySkin = CurrentSettingsSnapshot.CandySkin >= 0 ? CurrentSettingsSnapshot.CandySkin : 0;
             ActiveOmNomSupport = CurrentSettingsSnapshot.OmNomSupport >= 0 ? CurrentSettingsSnapshot.OmNomSupport : 0;
         }
+
+        /// <summary>Copies the persisted grid size and view/snap toggles onto the editor. Does not save.</summary>
+        public void ApplyViewSettings()
+        {
+            EditorSettings s = CurrentSettingsSnapshot;
+            _applyingViewSettings = true;
+            try
+            {
+                GridSize = s.GridSize;
+                SnapEnabled = s.SnapToGrid;
+                RotationSnapEnabled = s.SnapRotation;
+                ShowHitboxes = s.ShowHitboxes;
+                ShowForceFields = s.ShowForceFields;
+                ShowMovementPaths = s.ShowMovementPaths;
+            }
+            finally
+            {
+                _applyingViewSettings = false;
+            }
+        }
+
+        /// <summary>
+        /// Saves <see cref="CurrentSettingsSnapshot"/>. Saves are serialized so two quick toggles cannot race
+        /// on the same settings file; failures are logged, since a preference that fails to persist still
+        /// applies for this session.
+        /// </summary>
+        /// <returns>A task that completes when the save has finished or failed.</returns>
+        public async Task PersistSettingsAsync()
+        {
+            if (Settings is not { } store)
+            {
+                return;
+            }
+            await _settingsSaveGate.WaitAsync();
+            try
+            {
+                await store.SaveAsync(CurrentSettingsSnapshot);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"[CtrDx] Saving settings failed; the change applies for this session only.\n{ex}");
+            }
+            finally
+            {
+                _ = _settingsSaveGate.Release();
+            }
+        }
+
+        private void PersistViewSetting(Action<EditorSettings> write)
+        {
+            write(CurrentSettingsSnapshot);
+            if (!_applyingViewSettings)
+            {
+                _ = PersistSettingsAsync();
+            }
+        }
+
+        partial void OnGridSizeChanged(int value)
+        {
+            int clamped = Math.Clamp(value, EditorSettings.MinGridSize, EditorSettings.MaxGridSize);
+            if (clamped != value)
+            {
+                GridSize = clamped; // Re-enters with the clamped value, which then persists.
+                return;
+            }
+            PersistViewSetting(s => s.GridSize = value);
+        }
+
+        partial void OnSnapEnabledChanged(bool value) => PersistViewSetting(s => s.SnapToGrid = value);
+
+        partial void OnRotationSnapEnabledChanged(bool value) => PersistViewSetting(s => s.SnapRotation = value);
+
+        partial void OnShowHitboxesChanged(bool value) => PersistViewSetting(s => s.ShowHitboxes = value);
+
+        partial void OnShowForceFieldsChanged(bool value) => PersistViewSetting(s => s.ShowForceFields = value);
+
+        partial void OnShowMovementPathsChanged(bool value) => PersistViewSetting(s => s.ShowMovementPaths = value);
 
         /// <summary>Creates a new empty level from the given settings and applies the chosen editor decoration.</summary>
         public void NewLevel(LevelSettings settings, int ropeSkin = 0, int background = 0, int candySkin = 0, int omNomSupport = 0)

@@ -287,6 +287,7 @@ namespace CtrDxEditor
                 EditorViewModel editor = new(
                     sprites, _startup.Settings, initial, _startup.Playtest, _startup.Attention, _startup.Recovery);
                 editor.InitializeDecorationFromSettings();
+                editor.ApplyViewSettings();
                 root.DataContext = editor;
                 return true;
             }

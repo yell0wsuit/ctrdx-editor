@@ -56,10 +56,7 @@ namespace CtrDxEditor.Views
                 vm.NewLevel(settings, ropeSkin, background, candySkin, omNomSupport);
 
                 dialogVm.WriteDecorationInto(vm.CurrentSettingsSnapshot);
-                if (vm.Settings is { } store)
-                {
-                    await store.SaveAsync(vm.CurrentSettingsSnapshot);
-                }
+                await vm.PersistSettingsAsync();
             }
         }
 
