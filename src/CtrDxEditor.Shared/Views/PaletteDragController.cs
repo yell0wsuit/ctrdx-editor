@@ -114,9 +114,10 @@ namespace CtrDxEditor.Views
                 _dragging = true;
             }
 
-            // Show the drag preview only while over the canvas; hide it when the cursor leaves.
+            // Show the drag preview only while over the visible canvas (not under a floating panel);
+            // hide it when the cursor leaves.
             Point onCanvas = e.GetPosition(canvas);
-            if (new Rect(canvas.Bounds.Size).Contains(onCanvas))
+            if (canvas.VisibleViewport.Contains(onCanvas))
             {
                 canvas.ShowGhost(element, onCanvas);
             }
@@ -146,7 +147,7 @@ namespace CtrDxEditor.Views
                 else
                 {
                     Point onCanvas = e.GetPosition(canvas);
-                    if (new Rect(canvas.Bounds.Size).Contains(onCanvas))
+                    if (canvas.VisibleViewport.Contains(onCanvas))
                     {
                         if (canvas.DropElement(element, onCanvas)) // dragged onto the canvas
                         {

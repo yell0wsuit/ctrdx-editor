@@ -58,7 +58,11 @@ namespace CtrDxEditor.Rendering
             double width = contentWidth + separatorsWidth + 12;
             double centerX = v.LevelToScreen(new Vec2(ghost.X, ghost.Y)).X;
             Point anchor = new(centerX, outline.Min(p => p.Y));
-            Rect bubble = BadgeRenderer.Place(anchor, Bounds.Size, width, height);
+            // Placed inside the visible viewport so the bubble never slides under a floating panel.
+            Rect viewport = VisibleViewport;
+            Rect bubble = BadgeRenderer.Place(
+                new Point(anchor.X - viewport.X, anchor.Y - viewport.Y), viewport.Size, width, height)
+                .Translate(viewport.Position);
             context.FillRectangle(BadgeRenderer.Plate, bubble, BadgeRenderer.Radius);
 
             double x = bubble.X + 6;
