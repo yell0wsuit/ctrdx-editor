@@ -292,6 +292,7 @@
       <Color x:Key="EditorColor.SurfaceDivider">#E2E8F0</Color>  <!-- slate-200 -->
       <Color x:Key="EditorColor.SurfaceCard">#FFFFFF</Color>  <!-- white -->
       <Color x:Key="EditorColor.SurfaceCardHover">#F1F5F9</Color>  <!-- slate-100 -->
+      <Color x:Key="EditorColor.SurfaceCardHoverClear">#00F1F5F9</Color>  <!-- slate-100 @ 0%: fade-in start for CardHover -->
       <Color x:Key="EditorColor.SurfaceCardPressed">#E2E8F0</Color>  <!-- slate-200 -->
       <Color x:Key="EditorColor.SurfacePreview">#F1F5F9</Color>  <!-- slate-100 -->
       <Color x:Key="EditorColor.TextSubtle">#62748E</Color>  <!-- slate-500 -->
@@ -353,6 +354,7 @@
       <Color x:Key="EditorColor.SurfaceDivider">#314158</Color>  <!-- slate-700 -->
       <Color x:Key="EditorColor.SurfaceCard">#1D293D</Color>  <!-- slate-800 -->
       <Color x:Key="EditorColor.SurfaceCardHover">#314158</Color>  <!-- slate-700 -->
+      <Color x:Key="EditorColor.SurfaceCardHoverClear">#00314158</Color>  <!-- slate-700 @ 0%: fade-in start for CardHover -->
       <Color x:Key="EditorColor.SurfaceCardPressed">#45556C</Color>  <!-- slate-600 -->
       <Color x:Key="EditorColor.SurfacePreview">#1D293D</Color>  <!-- slate-800 -->
       <Color x:Key="EditorColor.TextSubtle">#90A1B9</Color>  <!-- slate-400 -->
@@ -415,6 +417,9 @@
   <SolidColorBrush x:Key="EditorBrush.Surface.Divider" Color="{DynamicResource EditorColor.SurfaceDivider}" />
   <SolidColorBrush x:Key="EditorBrush.Surface.Card" Color="{DynamicResource EditorColor.SurfaceCard}" />
   <SolidColorBrush x:Key="EditorBrush.Surface.CardHover" Color="{DynamicResource EditorColor.SurfaceCardHover}" />
+  <!-- Resting fill for controls whose theme animates Background into CardHover (Fluent2 ToggleButton).
+  Plain Transparent is #00FFFFFF, and the per-channel blend from it passes through a light grey flash. -->
+  <SolidColorBrush x:Key="EditorBrush.Surface.CardHoverClear" Color="{DynamicResource EditorColor.SurfaceCardHoverClear}" />
   <SolidColorBrush x:Key="EditorBrush.Surface.CardPressed" Color="{DynamicResource EditorColor.SurfaceCardPressed}" />
   <SolidColorBrush x:Key="EditorBrush.Surface.Preview" Color="{DynamicResource EditorColor.SurfacePreview}" />
   <SolidColorBrush x:Key="EditorBrush.Text.Subtle" Color="{DynamicResource EditorColor.TextSubtle}" />
