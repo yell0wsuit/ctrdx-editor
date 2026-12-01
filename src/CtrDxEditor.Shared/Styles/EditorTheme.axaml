@@ -322,12 +322,17 @@
       <Color x:Key="EditorColor.OverlayOrbitPath">#2563EB</Color>      <!-- blue-600 -->
       <Color x:Key="EditorColor.OverlayTutorialArea">#A21CAF</Color>   <!-- fuchsia-700 -->
 
-      <!-- FluentTheme list-selection accent (ListBox/TreeView selected row) -> Tailwind blue.
+      <!-- Fluent list-selection accent (ListBox/TreeView selected row) -> Tailwind blue.
       Light tints so the dark row text stays readable. -->
       <SolidColorBrush x:Key="SystemControlHighlightListAccentLowBrush" Color="#BEDBFF" />     <!-- blue-200, selected -->
       <SolidColorBrush x:Key="SystemControlHighlightListAccentMediumBrush" Color="#8EC5FF" />  <!-- blue-300, selected+hover -->
       <SolidColorBrush x:Key="SystemControlHighlightListAccentHighBrush" Color="#51A2FF" />    <!-- blue-400, selected+pressed -->
       <SolidColorBrush x:Key="SystemControlHighlightAccentBrush" Color="#155DFC" />            <!-- blue-600, selection indicator -->
+
+      <!-- Fluent2 marks selected ListBox/TreeView rows with an accent pill; color it with the indicator blue. -->
+      <StaticResource x:Key="ListViewItemSelectionIndicatorFill" ResourceKey="SystemControlHighlightAccentBrush" />
+      <StaticResource x:Key="TreeViewItemSelectionIndicatorFill" ResourceKey="SystemControlHighlightAccentBrush" />
+
     </ResourceDictionary>
 
     <ResourceDictionary x:Key="Dark">
@@ -378,12 +383,17 @@
       <Color x:Key="EditorColor.OverlayOrbitPath">#93C5FD</Color>      <!-- blue-300, 8.37 -->
       <Color x:Key="EditorColor.OverlayTutorialArea">#F0ABFC</Color>   <!-- fuchsia-300, 10.13 -->
 
-      <!-- FluentTheme list-selection accent (ListBox/TreeView selected row) -> Tailwind blue.
+      <!-- Fluent list-selection accent (ListBox/TreeView selected row) -> Tailwind blue.
       Deep blues so the light row text stays readable. -->
       <SolidColorBrush x:Key="SystemControlHighlightListAccentLowBrush" Color="#193CB8" />     <!-- blue-800, selected -->
       <SolidColorBrush x:Key="SystemControlHighlightListAccentMediumBrush" Color="#1447E6" />  <!-- blue-700, selected+hover -->
       <SolidColorBrush x:Key="SystemControlHighlightListAccentHighBrush" Color="#155DFC" />    <!-- blue-600, selected+pressed -->
       <SolidColorBrush x:Key="SystemControlHighlightAccentBrush" Color="#2B7FFF" />            <!-- blue-500, selection indicator -->
+
+      <!-- Fluent2 marks selected ListBox/TreeView rows with an accent pill; color it with the indicator blue. -->
+      <StaticResource x:Key="ListViewItemSelectionIndicatorFill" ResourceKey="SystemControlHighlightAccentBrush" />
+      <StaticResource x:Key="TreeViewItemSelectionIndicatorFill" ResourceKey="SystemControlHighlightAccentBrush" />
+
     </ResourceDictionary>
   </ResourceDictionary.ThemeDictionaries>
 
@@ -417,9 +427,21 @@
   <SolidColorBrush x:Key="EditorBrush.Diff.Gutter" Color="{DynamicResource EditorColor.DiffGutter}" />
 
   <!--
-  Override FluentTheme's CheckBox disabled-foreground keys so disabled checkbox
+  Avalonia.Controls.ColorPicker ships only Fluent v1 styles, and they reference keys Fluent2
+  dropped. Recreate them as Fluent v1 defined them. ColorViewTabBackgroundBrush is a
+  StaticResource alias of SystemControlBackgroundBaseLowBrush, so without it opening a ColorView
+  throws. The brushes live outside the theme dictionaries (theme-dictionary-only keys aren't
+  found by that StaticResource under every variant) and track the variant through the color.
+  -->
+  <SolidColorBrush x:Key="SystemControlBackgroundBaseLowBrush" Color="{DynamicResource SystemBaseLowColor}" />
+  <SolidColorBrush x:Key="SystemControlForegroundListLowBrush" Color="{DynamicResource SystemListLowColor}" />
+  <FontWeight x:Key="TabItemHeaderThemeFontWeight">SemiLight</FontWeight>
+  <x:Double x:Key="TabItemPipeThickness">2</x:Double>
+
+  <!--
+  Override Fluent2Theme's CheckBox disabled-foreground keys so disabled checkbox
   text uses our themed disabled color. In Application.Resources these take
-  precedence over the FluentTheme defaults regardless of selector specificity.
+  precedence over the Fluent2Theme defaults regardless of selector specificity.
   -->
   <SolidColorBrush x:Key="CheckBoxForegroundUncheckedDisabled" Color="{DynamicResource EditorColor.TextDisabled}" />
   <SolidColorBrush x:Key="CheckBoxForegroundCheckedDisabled" Color="{DynamicResource EditorColor.TextDisabled}" />
