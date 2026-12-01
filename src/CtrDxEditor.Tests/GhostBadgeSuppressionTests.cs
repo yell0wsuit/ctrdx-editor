@@ -52,7 +52,10 @@ namespace CtrDxEditor.Tests
             Assert.True(hits > gate, "Hit targets must only be recorded after the drag gate passes.");
         }
 
-        /// <summary>The selector reuses shared placement so its plate and hit targets stay inside the viewport.</summary>
+        /// <summary>
+        /// The selector reuses shared placement so its plate and hit targets stay inside the visible viewport,
+        /// clear of the expanded layout's floating panels.
+        /// </summary>
         [Fact]
         public void GhostBadgeUsesSharedViewportPlacement()
         {
@@ -60,7 +63,8 @@ namespace CtrDxEditor.Tests
                 "CtrDxEditor.Shared", "Rendering", "LevelCanvas.GhostBadge.cs"));
 
             Assert.Contains("BadgeRenderer.Place(", source, StringComparison.Ordinal);
-            Assert.Contains("Bounds.Size", source, StringComparison.Ordinal);
+            Assert.Contains("viewport.Size", source, StringComparison.Ordinal);
+            Assert.Contains("VisibleViewport", source, StringComparison.Ordinal);
             Assert.Contains("bubble.Y", source, StringComparison.Ordinal);
         }
 

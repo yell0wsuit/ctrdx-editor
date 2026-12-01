@@ -20,7 +20,7 @@
                Foreground="{DynamicResource EditorBrush.Text.Subtle}" />
     <Grid ColumnDefinitions="*,8,*" RowDefinitions="Auto,10,Auto"
           Margin="0,8,0,0" HorizontalAlignment="Center">
-      <Button Grid.Column="0" Classes="primaryAction" MinWidth="120" MinHeight="40"
+      <Button Grid.Column="0" Classes="accent" MinWidth="120" MinHeight="40"
               HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
               Click="New_Click" Content="{loc:Tr EmptyState.NewLevel}" />
       <Button Grid.Column="2" MinWidth="120" MinHeight="40"

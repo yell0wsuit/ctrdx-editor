@@ -23,7 +23,7 @@
   </Application.Resources>
 
   <Application.Styles>
-    <FluentTheme />
+    <Fluent2Theme />
     <icons:MaterialIconStyles />
     <dialogHostAvalonia:DialogHostStyles />
     <StyleInclude Source="avares://Avalonia.Controls.ColorPicker/Themes/Fluent/Fluent.xaml" />

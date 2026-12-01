@@ -44,7 +44,8 @@ namespace CtrDxEditor.Tests
             string levelSettings = ReadSource("CtrDxEditor.Shared", "Views", "LevelSettingsDialog.axaml");
             string helpButton = ReadSource("CtrDxEditor.Shared", "Controls", "HelpButton.axaml.cs");
 
-            Assert.Contains("DialogHostOverlayBackgroundMixinBrush", backdrop, StringComparison.Ordinal);
+            Assert.Contains("EditorBrush.Scrim", backdrop, StringComparison.Ordinal);
+            Assert.Contains("EditorDialogBackdropBlurRadius", backdrop, StringComparison.Ordinal);
             Assert.Contains("IsHitTestVisible=\"True\"", backdrop, StringComparison.Ordinal);
             Assert.Contains("protected override Size MeasureOverride(Size availableSize)", backdropCode,
                 StringComparison.Ordinal);

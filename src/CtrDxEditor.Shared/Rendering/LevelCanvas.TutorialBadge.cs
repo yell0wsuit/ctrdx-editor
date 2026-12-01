@@ -39,7 +39,13 @@ namespace CtrDxEditor.Rendering
             Vec2 topRight = v.LevelToScreen(new Vec2(bounds.X + bounds.W, bounds.Y));
             Point anchor = new((topLeft.X + topRight.X) / 2, topLeft.Y);
 
-            BadgeRenderer.DrawValue(context, text, anchor, Bounds.Size);
+            // Clamped into the visible viewport so the badge never slides under a floating panel.
+            Rect viewport = VisibleViewport;
+            using (context.PushTransform(Matrix.CreateTranslation(viewport.X, viewport.Y)))
+            {
+                BadgeRenderer.DrawValue(
+                    context, text, new Point(anchor.X - viewport.X, anchor.Y - viewport.Y), viewport.Size);
+            }
         }
     }
 }

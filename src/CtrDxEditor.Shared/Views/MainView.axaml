@@ -345,13 +345,23 @@
       </MenuItem>
     </Menu>
     <Grid x:Name="EditorSurface" RowDefinitions="*,Auto,Auto">
-      <Grid x:Name="ExpandedColumns" Grid.Row="0" ColumnDefinitions="200,1,*,1,280"
+      <!-- Expanded: the canvas spans every column and the palette and inspector float over it as frosted
+           cards (Border.glassCard: translucent fill over a backdrop blur of the level). Columns 0 and 4 are
+           each panel plus its 8px margin; the canvas's ViewportInsets match them so fitting, centring and
+           drops avoid the panels, and MainView.Layout keeps both in step. Compact collapses the side
+           columns to 0 and hosts the panels in the bottom sheet instead. -->
+      <Grid x:Name="ExpandedColumns" Grid.Row="0" ColumnDefinitions="208,0,*,0,288"
             IsVisible="{Binding HasDocument}">
-      <views:PaletteView x:Name="Palette" Grid.Column="0" />
-      <Border Grid.Column="1" Background="{DynamicResource EditorBrush.Surface.Divider}" />
-      <Grid Grid.Column="2">
+      <!-- Card behind the palette rather than around it: the palette is reparented into the compact
+           sheet, which paints its own surface. The palette sits 5px inside the card (the 1px border plus
+           4px of padding), so full-width content such as the sticky group header never paints over the
+           border and the content has room to breathe. -->
+      <Border x:Name="PaletteCard" Grid.Column="0" Classes="glassCard" Margin="8,8,0,8" ZIndex="10" />
+      <views:PaletteView x:Name="Palette" Grid.Column="0" Margin="13,13,5,13" ZIndex="10" />
+      <Grid Grid.Column="0" Grid.ColumnSpan="5">
         <render:LevelCanvas x:Name="Canvas" Focusable="True"
                             ClipToBounds="True"
+                            ViewportInsets="208,0,288,0"
                             Document="{Binding Document}"
                             HiddenObjects="{Binding EffectivelyHiddenObjects}"
                             LockedOutObjects="{Binding EffectivelyLockedObjects}"
@@ -379,7 +389,7 @@
                  KeyDown="TextEditor_KeyDown" LostFocus="TextEditor_LostFocus" />
         <!-- Overlaid rather than laid out in Auto tracks: a bar that takes layout space would resize the
              viewport as it appears, fighting the cursor-anchored zoom in ViewNavigation.ZoomBy. -->
-        <Grid x:Name="ScrollOverlay" IsHitTestVisible="True">
+        <Grid x:Name="ScrollOverlay" IsHitTestVisible="True" Margin="{Binding #Canvas.ViewportInsets}">
           <Grid.Opacity>
             <MultiBinding Converter="{x:Static conv:ScrollOverlayOpacityConverter.Instance}">
               <Binding Path="IsScrollActive" ElementName="Canvas" />
@@ -411,13 +421,14 @@
                      LargeChange="{Binding #Canvas.HorizontalScrollViewport}" />
         </Grid>
 
-        <!-- Parented to the canvas column rather than the shell row so "centred" means centred on the
-             canvas. In compact the column widens to the full width, which centres it there too; hosting it
-             a level up left it centred on the window and so 40px off-centre in the expanded layout, where
-             the palette and inspector columns are not the same width. Declared last in the column so it
-             draws over the canvas and takes presses ahead of it. -->
+        <!-- Parented to the canvas grid rather than the shell row, with the canvas's viewport insets as its
+             margin, so "centred" means centred on the visible canvas: between the floating palette and
+             inspector in expanded (which are not the same width; centring on the window left it 40px
+             off-centre), and across the full width in compact, where the insets are zero. Declared last in
+             the grid so it draws over the canvas and takes presses ahead of it. -->
         <Border x:Name="CompactRail" IsVisible="False"
                 HorizontalAlignment="Center" VerticalAlignment="Top" ZIndex="50"
+                Margin="{Binding #Canvas.ViewportInsets}"
                 Background="{DynamicResource EditorBrush.Surface.Panel}">
           <!-- Eight buttons, of which one trailing pair is always mutually exclusive: the latched mode
                pair and rotation snap, three document actions, then Help on the compact rail or Delete on
@@ -468,13 +479,15 @@
           </StackPanel>
         </Border>
       </Grid>
-      <Border Grid.Column="3" Background="{DynamicResource EditorBrush.Surface.Divider}" />
-      <!-- Layers and Properties remain one visual inspector in expanded mode, but are sibling controls so
-           compact mode can host either one independently in the bottom sheet. -->
-      <Grid x:Name="InspectorPanel" Grid.Column="4"
-            Background="{DynamicResource EditorBrush.Surface.Panel}"
-            RowDefinitions="2*,Auto,3*">
-      <Grid x:Name="LayersPanel" Grid.Row="0" RowDefinitions="Auto,*,Auto">
+      <!-- Layers and Properties float as two cards in expanded mode, but are sibling controls so compact
+           mode can host either one independently in the bottom sheet. The cards stay behind in their rows
+           (the column is 0 wide in compact) and the panels are restored on top of them. -->
+      <Grid x:Name="InspectorPanel" Grid.Column="4" Margin="0,8,8,8" ZIndex="10"
+            RowDefinitions="2*,8,3*">
+      <Border x:Name="LayersCard" Grid.Row="0" Classes="glassCard" />
+      <Border x:Name="PropertiesCard" Grid.Row="2" Classes="glassCard" />
+      <!-- Panels sit 5px inside their cards (border plus padding) so nothing they draw covers the border. -->
+      <Grid x:Name="LayersPanel" Grid.Row="0" Margin="5" RowDefinitions="Auto,*,Auto">
         <TextBlock Grid.Row="0" Text="{loc:Tr Panel.Layers}" FontWeight="Bold"
                    VerticalAlignment="Center" Margin="8,8,8,4" />
         <TreeView Grid.Row="1" Margin="4,0,4,4" x:Name="LayersTree"
@@ -498,7 +511,7 @@
               </Setter>
             </Style>
             <Style Selector="TreeViewItem:selected">
-              <Setter Property="Background" Value="{DynamicResource SystemControlHighlightListAccentLowBrush}" />
+              <Setter Property="Background" Value="{DynamicResource EditorBrush.Selection}" />
             </Style>
             <Style Selector="Border.layer-row">
               <Setter Property="HorizontalAlignment" Value="Stretch" />
@@ -508,7 +521,7 @@
               <Setter Property="BorderBrush" Value="Transparent" />
             </Style>
             <Style Selector="Border.layer-row.drop-target">
-              <Setter Property="Background" Value="{DynamicResource SystemControlHighlightListAccentMediumBrush}" />
+              <Setter Property="Background" Value="{DynamicResource EditorBrush.SelectionHover}" />
             </Style>
             <Style Selector="ctl|MarqueeTextBlock.layer-name-display.active">
               <Setter Property="FontWeight" Value="Bold" />
@@ -764,8 +777,7 @@
                     ToolTip.Tip="{loc:Tr Panel.Language}" />
         </Grid>
       </Grid>
-        <Border Grid.Row="1" Height="1" Background="{DynamicResource EditorBrush.Surface.Divider}" Margin="4,0" />
-        <views:PropertyPanel x:Name="PropertiesPanel" Grid.Row="2" />
+        <views:PropertyPanel x:Name="PropertiesPanel" Grid.Row="2" Margin="5" />
       </Grid>
       </Grid>
 

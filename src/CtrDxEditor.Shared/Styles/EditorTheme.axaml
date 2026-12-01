@@ -273,13 +273,20 @@
   <Color x:Key="stone-900">#1C1917</Color>
   <Color x:Key="stone-950">#0C0A09</Color>
 
+  <!-- Keyed Default/Dark like Fluent2's own dictionaries, not Light/Dark: Light falls back to Default,
+  but resources Fluent2 defines under Default resolve their colors as Default and never see a Light
+  dictionary, so overrides of theme keys (the accent shades below) would be skipped in light mode. -->
   <ResourceDictionary.ThemeDictionaries>
-    <ResourceDictionary x:Key="Light">
+    <ResourceDictionary x:Key="Default">
       <Color x:Key="EditorColor.Primary">#155DFC</Color>  <!-- blue-600 -->
-      <Color x:Key="EditorColor.PrimaryHover">#1447E6</Color>  <!-- blue-700 -->
-      <Color x:Key="EditorColor.PrimaryPressed">#193CB8</Color>  <!-- blue-800 -->
       <Color x:Key="EditorColor.PrimaryLow">#DBEAFE</Color>  <!-- blue-100 -->
       <Color x:Key="EditorColor.OnPrimary">#FFFFFF</Color>  <!-- white -->
+      <Color x:Key="EditorColor.OnAccent">#FFFFFF</Color>  <!-- white, 5.25:1 on blue-600 -->
+      <Color x:Key="EditorColor.Scrim">#330F172B</Color>  <!-- slate-900 @ 20%: tint over the dialog backdrop blur -->
+      <Color x:Key="EditorColor.SurfaceGlass">#B8F8FAFC</Color>  <!-- slate-50 @ 72%: floating panel fill over the backdrop blur -->
+      <!-- Fluent2's window/root background (behind the menu bar), on the editor panel slate instead of
+      its neutral grey. Window and the browser root read it directly, so an app override reaches it. -->
+      <StaticResource x:Key="SolidBackgroundFillColorBase" ResourceKey="EditorColor.SurfacePanel" />
       <Color x:Key="EditorColor.Danger">#E7000B</Color>  <!-- red-600 -->
       <Color x:Key="EditorColor.DangerHover">#C10007</Color>  <!-- red-700 -->
       <Color x:Key="EditorColor.DangerPressed">#9F0712</Color>  <!-- red-800 -->
@@ -292,6 +299,7 @@
       <Color x:Key="EditorColor.SurfaceDivider">#E2E8F0</Color>  <!-- slate-200 -->
       <Color x:Key="EditorColor.SurfaceCard">#FFFFFF</Color>  <!-- white -->
       <Color x:Key="EditorColor.SurfaceCardHover">#F1F5F9</Color>  <!-- slate-100 -->
+      <Color x:Key="EditorColor.SurfaceCardHoverClear">#00F1F5F9</Color>  <!-- slate-100 @ 0%: fade-in start for CardHover -->
       <Color x:Key="EditorColor.SurfaceCardPressed">#E2E8F0</Color>  <!-- slate-200 -->
       <Color x:Key="EditorColor.SurfacePreview">#F1F5F9</Color>  <!-- slate-100 -->
       <Color x:Key="EditorColor.TextSubtle">#62748E</Color>  <!-- slate-500 -->
@@ -322,20 +330,33 @@
       <Color x:Key="EditorColor.OverlayOrbitPath">#2563EB</Color>      <!-- blue-600 -->
       <Color x:Key="EditorColor.OverlayTutorialArea">#A21CAF</Color>   <!-- fuchsia-700 -->
 
-      <!-- FluentTheme list-selection accent (ListBox/TreeView selected row) -> Tailwind blue.
-      Light tints so the dark row text stays readable. -->
-      <SolidColorBrush x:Key="SystemControlHighlightListAccentLowBrush" Color="#BEDBFF" />     <!-- blue-200, selected -->
-      <SolidColorBrush x:Key="SystemControlHighlightListAccentMediumBrush" Color="#8EC5FF" />  <!-- blue-300, selected+hover -->
-      <SolidColorBrush x:Key="SystemControlHighlightListAccentHighBrush" Color="#51A2FF" />    <!-- blue-400, selected+pressed -->
-      <SolidColorBrush x:Key="SystemControlHighlightAccentBrush" Color="#155DFC" />            <!-- blue-600, selection indicator -->
+      <!-- Selected list/tree row (layers panel). Light tints so the dark row text stays readable. -->
+      <Color x:Key="EditorColor.Selection">#BEDBFF</Color>  <!-- blue-200 -->
+      <Color x:Key="EditorColor.SelectionHover">#8EC5FF</Color>  <!-- blue-300, drop target -->
+
+      <!-- Fluent2 accent, pinned to the app blue instead of the OS accent. Light mode fills (accent
+      buttons, checked boxes and toggles) use Dark1, so that one is EditorColor.Primary; the rest
+      step along the Tailwind ramp around it. -->
+      <StaticResource x:Key="SystemAccentColor" ResourceKey="blue-500" />
+      <StaticResource x:Key="SystemAccentColorLight1" ResourceKey="blue-400" />
+      <StaticResource x:Key="SystemAccentColorLight2" ResourceKey="blue-300" />
+      <StaticResource x:Key="SystemAccentColorLight3" ResourceKey="blue-200" />
+      <StaticResource x:Key="SystemAccentColorDark1" ResourceKey="EditorColor.Primary" />
+      <StaticResource x:Key="SystemAccentColorDark2" ResourceKey="blue-700" />
+      <StaticResource x:Key="SystemAccentColorDark3" ResourceKey="blue-800" />
+
     </ResourceDictionary>
 
     <ResourceDictionary x:Key="Dark">
       <Color x:Key="EditorColor.Primary">#2B7FFF</Color>  <!-- blue-500 -->
-      <Color x:Key="EditorColor.PrimaryHover">#51A2FF</Color>  <!-- blue-400 -->
-      <Color x:Key="EditorColor.PrimaryPressed">#155DFC</Color>  <!-- blue-600 -->
       <Color x:Key="EditorColor.PrimaryLow">#162456</Color>  <!-- blue-950 -->
       <Color x:Key="EditorColor.OnPrimary">#FFFFFF</Color>  <!-- white -->
+      <Color x:Key="EditorColor.OnAccent">#020618</Color>  <!-- slate-950, 5.36:1 on blue-500 -->
+      <Color x:Key="EditorColor.Scrim">#66020618</Color>  <!-- slate-950 @ 40%: tint over the dialog backdrop blur -->
+      <Color x:Key="EditorColor.SurfaceGlass">#B80F172B</Color>  <!-- slate-900 @ 72%: floating panel fill over the backdrop blur -->
+      <!-- Fluent2's window/root background (behind the menu bar), on the editor panel slate instead of
+      its neutral grey. Window and the browser root read it directly, so an app override reaches it. -->
+      <StaticResource x:Key="SolidBackgroundFillColorBase" ResourceKey="EditorColor.SurfacePanel" />
       <Color x:Key="EditorColor.Danger">#E7000B</Color>  <!-- red-600 -->
       <Color x:Key="EditorColor.DangerHover">#FB2C36</Color>  <!-- red-500 -->
       <Color x:Key="EditorColor.DangerPressed">#C10007</Color>  <!-- red-700 -->
@@ -348,6 +369,7 @@
       <Color x:Key="EditorColor.SurfaceDivider">#314158</Color>  <!-- slate-700 -->
       <Color x:Key="EditorColor.SurfaceCard">#1D293D</Color>  <!-- slate-800 -->
       <Color x:Key="EditorColor.SurfaceCardHover">#314158</Color>  <!-- slate-700 -->
+      <Color x:Key="EditorColor.SurfaceCardHoverClear">#00314158</Color>  <!-- slate-700 @ 0%: fade-in start for CardHover -->
       <Color x:Key="EditorColor.SurfaceCardPressed">#45556C</Color>  <!-- slate-600 -->
       <Color x:Key="EditorColor.SurfacePreview">#1D293D</Color>  <!-- slate-800 -->
       <Color x:Key="EditorColor.TextSubtle">#90A1B9</Color>  <!-- slate-400 -->
@@ -378,21 +400,50 @@
       <Color x:Key="EditorColor.OverlayOrbitPath">#93C5FD</Color>      <!-- blue-300, 8.37 -->
       <Color x:Key="EditorColor.OverlayTutorialArea">#F0ABFC</Color>   <!-- fuchsia-300, 10.13 -->
 
-      <!-- FluentTheme list-selection accent (ListBox/TreeView selected row) -> Tailwind blue.
-      Deep blues so the light row text stays readable. -->
-      <SolidColorBrush x:Key="SystemControlHighlightListAccentLowBrush" Color="#193CB8" />     <!-- blue-800, selected -->
-      <SolidColorBrush x:Key="SystemControlHighlightListAccentMediumBrush" Color="#1447E6" />  <!-- blue-700, selected+hover -->
-      <SolidColorBrush x:Key="SystemControlHighlightListAccentHighBrush" Color="#155DFC" />    <!-- blue-600, selected+pressed -->
-      <SolidColorBrush x:Key="SystemControlHighlightAccentBrush" Color="#2B7FFF" />            <!-- blue-500, selection indicator -->
+      <!-- Selected list/tree row (layers panel). Deep blues so the light row text stays readable. -->
+      <Color x:Key="EditorColor.Selection">#193CB8</Color>  <!-- blue-800 -->
+      <Color x:Key="EditorColor.SelectionHover">#1447E6</Color>  <!-- blue-700, drop target -->
+
+      <!-- Fluent2 accent, pinned to the app blue instead of the OS accent. Dark mode fills use Light2,
+      so that one is EditorColor.Primary; the rest step along the Tailwind ramp around it. Text on
+      these fills stays Fluent2's black (5.6:1 on blue-500); the theme resolves it statically. -->
+      <StaticResource x:Key="SystemAccentColor" ResourceKey="blue-700" />
+      <StaticResource x:Key="SystemAccentColorLight1" ResourceKey="blue-600" />
+      <StaticResource x:Key="SystemAccentColorLight2" ResourceKey="EditorColor.Primary" />
+      <StaticResource x:Key="SystemAccentColorLight3" ResourceKey="blue-400" />
+      <StaticResource x:Key="SystemAccentColorDark1" ResourceKey="blue-800" />
+      <StaticResource x:Key="SystemAccentColorDark2" ResourceKey="blue-900" />
+      <StaticResource x:Key="SystemAccentColorDark3" ResourceKey="blue-950" />
+
     </ResourceDictionary>
   </ResourceDictionary.ThemeDictionaries>
 
   <!-- Semantic brushes: the public theming API used across the app. -->
   <SolidColorBrush x:Key="EditorBrush.Primary" Color="{DynamicResource EditorColor.Primary}" />
-  <SolidColorBrush x:Key="EditorBrush.PrimaryHover" Color="{DynamicResource EditorColor.PrimaryHover}" />
-  <SolidColorBrush x:Key="EditorBrush.PrimaryPressed" Color="{DynamicResource EditorColor.PrimaryPressed}" />
   <SolidColorBrush x:Key="EditorBrush.PrimaryLow" Color="{DynamicResource EditorColor.PrimaryLow}" />
   <SolidColorBrush x:Key="EditorBrush.OnPrimary" Color="{DynamicResource EditorColor.OnPrimary}" />
+  <SolidColorBrush x:Key="EditorBrush.OnAccent" Color="{DynamicResource EditorColor.OnAccent}" />
+  <SolidColorBrush x:Key="EditorBrush.Scrim" Color="{DynamicResource EditorColor.Scrim}" />
+  <SolidColorBrush x:Key="EditorBrush.Surface.Glass" Color="{DynamicResource EditorColor.SurfaceGlass}" />
+  <!-- Blur behind the expanded layout's floating palette and inspector cards (Border.glassCard). -->
+  <x:Double x:Key="EditorPanelBackdropBlurRadius">24</x:Double>
+  <!-- Menus, flyouts, combo box lists and tooltips: one step above the panel surface, like Fluent2's popups. -->
+  <SolidColorBrush x:Key="EditorBrush.Surface.Popup" Color="{DynamicResource EditorColor.SurfaceCard}" />
+  <!--
+  Popup surfaces on the editor palette instead of Fluent2's neutral greys. Fluent2 defines these keys
+  globally and its menu, flyout, combo box and tooltip templates read them dynamically, so these app-level
+  definitions take precedence (the menu-bar dropdown's border is template-set, so a Style could not).
+  -->
+  <StaticResource x:Key="MenuFlyoutPresenterBackground" ResourceKey="EditorBrush.Surface.Popup" />
+  <StaticResource x:Key="MenuFlyoutPresenterBorderBrush" ResourceKey="EditorBrush.Surface.Divider" />
+  <StaticResource x:Key="FlyoutPresenterBackground" ResourceKey="EditorBrush.Surface.Popup" />
+  <StaticResource x:Key="FlyoutThemeBorderBrush" ResourceKey="EditorBrush.Surface.Divider" />
+  <StaticResource x:Key="ComboBoxDropDownBackground" ResourceKey="EditorBrush.Surface.Popup" />
+  <StaticResource x:Key="ComboBoxDropDownBorderBrush" ResourceKey="EditorBrush.Surface.Divider" />
+  <StaticResource x:Key="AcrylicInAppFillColorDefaultBrush" ResourceKey="EditorBrush.Surface.Popup" />
+  <StaticResource x:Key="ToolTipBorderBrush" ResourceKey="EditorBrush.Surface.Divider" />
+  <!-- Blur behind open dialogs (DialogHost's cover and the stacked-dialog DialogBackdrop). -->
+  <x:Double x:Key="EditorDialogBackdropBlurRadius">16</x:Double>
   <SolidColorBrush x:Key="EditorBrush.Danger" Color="{DynamicResource EditorColor.Danger}" />
   <SolidColorBrush x:Key="EditorBrush.DangerText" Color="{DynamicResource EditorColor.DangerText}" />
   <SolidColorBrush x:Key="EditorBrush.SuccessLow" Color="{DynamicResource EditorColor.SuccessLow}" />
@@ -404,7 +455,12 @@
   <SolidColorBrush x:Key="EditorBrush.Surface.Panel" Color="{DynamicResource EditorColor.SurfacePanel}" />
   <SolidColorBrush x:Key="EditorBrush.Surface.Divider" Color="{DynamicResource EditorColor.SurfaceDivider}" />
   <SolidColorBrush x:Key="EditorBrush.Surface.Card" Color="{DynamicResource EditorColor.SurfaceCard}" />
+  <SolidColorBrush x:Key="EditorBrush.Selection" Color="{DynamicResource EditorColor.Selection}" />
+  <SolidColorBrush x:Key="EditorBrush.SelectionHover" Color="{DynamicResource EditorColor.SelectionHover}" />
   <SolidColorBrush x:Key="EditorBrush.Surface.CardHover" Color="{DynamicResource EditorColor.SurfaceCardHover}" />
+  <!-- Resting fill for controls whose theme animates Background into CardHover (Fluent2 ToggleButton).
+  Plain Transparent is #00FFFFFF, and the per-channel blend from it passes through a light grey flash. -->
+  <SolidColorBrush x:Key="EditorBrush.Surface.CardHoverClear" Color="{DynamicResource EditorColor.SurfaceCardHoverClear}" />
   <SolidColorBrush x:Key="EditorBrush.Surface.CardPressed" Color="{DynamicResource EditorColor.SurfaceCardPressed}" />
   <SolidColorBrush x:Key="EditorBrush.Surface.Preview" Color="{DynamicResource EditorColor.SurfacePreview}" />
   <SolidColorBrush x:Key="EditorBrush.Text.Subtle" Color="{DynamicResource EditorColor.TextSubtle}" />
@@ -416,10 +472,26 @@
   <SolidColorBrush x:Key="EditorBrush.Diff.RemovedStrong" Color="{DynamicResource EditorColor.DiffRemovedStrong}" />
   <SolidColorBrush x:Key="EditorBrush.Diff.Gutter" Color="{DynamicResource EditorColor.DiffGutter}" />
 
+  <!-- Fluent2 marks selected ListBox/TreeView rows with an accent pill; draw it in the app primary blue. -->
+  <StaticResource x:Key="ListViewItemSelectionIndicatorFill" ResourceKey="EditorBrush.Primary" />
+  <StaticResource x:Key="TreeViewItemSelectionIndicatorFill" ResourceKey="EditorBrush.Primary" />
+
   <!--
-  Override FluentTheme's CheckBox disabled-foreground keys so disabled checkbox
+  Avalonia.Controls.ColorPicker ships only Fluent v1 styles, and they reference keys Fluent2
+  dropped. Recreate them as Fluent v1 defined them. ColorViewTabBackgroundBrush is a
+  StaticResource alias of SystemControlBackgroundBaseLowBrush, so without it opening a ColorView
+  throws. The brushes live outside the theme dictionaries (theme-dictionary-only keys aren't
+  found by that StaticResource under every variant) and track the variant through the color.
+  -->
+  <SolidColorBrush x:Key="SystemControlBackgroundBaseLowBrush" Color="{DynamicResource SystemBaseLowColor}" />
+  <SolidColorBrush x:Key="SystemControlForegroundListLowBrush" Color="{DynamicResource SystemListLowColor}" />
+  <FontWeight x:Key="TabItemHeaderThemeFontWeight">SemiLight</FontWeight>
+  <x:Double x:Key="TabItemPipeThickness">2</x:Double>
+
+  <!--
+  Override Fluent2Theme's CheckBox disabled-foreground keys so disabled checkbox
   text uses our themed disabled color. In Application.Resources these take
-  precedence over the FluentTheme defaults regardless of selector specificity.
+  precedence over the Fluent2Theme defaults regardless of selector specificity.
   -->
   <SolidColorBrush x:Key="CheckBoxForegroundUncheckedDisabled" Color="{DynamicResource EditorColor.TextDisabled}" />
   <SolidColorBrush x:Key="CheckBoxForegroundCheckedDisabled" Color="{DynamicResource EditorColor.TextDisabled}" />

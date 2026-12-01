@@ -21,33 +21,34 @@ namespace CtrDxEditor.Rendering
             }
         }
 
-        /// <summary>Scales and centers the level to fit the current viewport with a small margin.</summary>
+        /// <summary>Scales and centers the level to fit the visible viewport with a small margin.</summary>
         public void FitToView()
         {
             LevelDocument? doc = Document;
-            if (doc is null || doc.Width <= 0 || doc.Height <= 0 || Bounds.Width <= 0 || Bounds.Height <= 0)
+            Rect viewport = VisibleViewport;
+            if (doc is null || doc.Width <= 0 || doc.Height <= 0 || viewport.Width <= 0 || viewport.Height <= 0)
             {
                 return;
             }
             const double margin = 24;
             double zoom = Math.Min(
-                (Bounds.Width - (2 * margin)) / doc.Width,
-                (Bounds.Height - (2 * margin)) / doc.Height);
+                (viewport.Width - (2 * margin)) / doc.Width,
+                (viewport.Height - (2 * margin)) / doc.Height);
             if (zoom <= 0)
             {
                 zoom = 1;
             }
-            double panX = (Bounds.Width - (doc.Width * zoom)) / 2;
-            double panY = (Bounds.Height - (doc.Height * zoom)) / 2;
+            double panX = viewport.X + ((viewport.Width - (doc.Width * zoom)) / 2);
+            double panY = viewport.Y + ((viewport.Height - (doc.Height * zoom)) / 2);
             View = new ViewTransform(zoom, panX, panY);
             UpdateScrollState();
         }
 
-        /// <summary>Zooms about the viewport center (for menu/keyboard zoom).</summary>
+        /// <summary>Zooms about the visible viewport's center (for menu/keyboard zoom).</summary>
         /// <param name="factor">Multiplicative zoom factor; greater than 1 zooms in, less than 1 zooms out.</param>
         public void ZoomBy(double factor)
         {
-            ZoomBy(factor, new Point(Bounds.Width / 2, Bounds.Height / 2));
+            ZoomBy(factor, VisibleViewport.Center);
         }
 
         /// <summary>Zooms about a screen-space point in this canvas.</summary>
@@ -58,7 +59,11 @@ namespace CtrDxEditor.Rendering
             ViewTransform zoomed = ViewNavigation.ZoomBy(View, factor, new Vec2(anchor.X, anchor.Y), 0.1, 10.0);
             if (Document is { } doc)
             {
-                zoomed = ViewNavigation.ClampPan(zoomed, doc.Width, doc.Height, Bounds.Width, Bounds.Height);
+                Rect viewport = VisibleViewport;
+                zoomed = FromViewport(
+                    ViewNavigation.ClampPan(
+                        ToViewport(zoomed, viewport), doc.Width, doc.Height, viewport.Width, viewport.Height),
+                    viewport);
             }
             View = zoomed;
             MarkScrollActivity();
@@ -83,7 +88,11 @@ namespace CtrDxEditor.Rendering
                 return;
             }
 
-            View = ViewNavigation.ScrollTo(View, doc.Width, doc.Height, Bounds.Width, Bounds.Height, offsetX, offsetY);
+            Rect viewport = VisibleViewport;
+            View = FromViewport(
+                ViewNavigation.ScrollTo(
+                    ToViewport(View, viewport), doc.Width, doc.Height, viewport.Width, viewport.Height, offsetX, offsetY),
+                viewport);
             MarkScrollActivity();
             UpdateScrollState();
         }
@@ -110,15 +119,16 @@ namespace CtrDxEditor.Rendering
         private void UpdateScrollState()
         {
             LevelDocument? doc = Document;
-            double viewportWidth = Math.Max(0, Bounds.Width);
-            double viewportHeight = Math.Max(0, Bounds.Height);
+            Rect viewport = VisibleViewport;
+            double viewportWidth = Math.Max(0, viewport.Width);
+            double viewportHeight = Math.Max(0, viewport.Height);
             ScrollRange horizontal = default;
             ScrollRange vertical = default;
 
             if (doc is not null)
             {
-                horizontal = ViewNavigation.ComputeScrollRange(doc.Width * View.Zoom, viewportWidth, View.PanX);
-                vertical = ViewNavigation.ComputeScrollRange(doc.Height * View.Zoom, viewportHeight, View.PanY);
+                horizontal = ViewNavigation.ComputeScrollRange(doc.Width * View.Zoom, viewportWidth, View.PanX - viewport.X);
+                vertical = ViewNavigation.ComputeScrollRange(doc.Height * View.Zoom, viewportHeight, View.PanY - viewport.Y);
             }
 
             _syncingScroll = true;

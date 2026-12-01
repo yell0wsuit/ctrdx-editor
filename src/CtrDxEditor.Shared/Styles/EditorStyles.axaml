@@ -1,9 +1,10 @@
 <Styles xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:dh="using:DialogHostAvalonia">
   <!--
-    App-wide control styles that layer on top of FluentTheme.
+    App-wide control styles that layer on top of Fluent2Theme.
     Interactive states target the button's template part (PART_ContentPresenter)
-    so FluentTheme's own :pointerover/:pressed setters don't override the color.
+    so Fluent2Theme's own :pointerover/:pressed setters don't override the color.
   -->
 
   <!-- Destructive action button. -->
@@ -21,6 +22,92 @@
     <Setter Property="Background" Value="{DynamicResource EditorBrush.DangerPressed}" />
     <Setter Property="BorderBrush" Value="{DynamicResource EditorBrush.DangerPressed}" />
     <Setter Property="Foreground" Value="{DynamicResource EditorBrush.OnPrimary}" />
+  </Style>
+
+  <!--
+    Selected tree rows keep the Tailwind-blue list accent. Fluent2's :selected state repaints the
+    row's template part with a subtle fill taken from resources scoped to its ControlTheme, so
+    overriding TreeViewItemBackgroundSelected app-wide can't reach it; it also hides any container
+    Background (the layers panel sets one). Style setters outrank ControlTheme setters.
+  -->
+  <Style Selector="TreeViewItem:selected /template/ Border#PART_LayoutRoot">
+    <Setter Property="Background" Value="{DynamicResource EditorBrush.Selection}" />
+  </Style>
+
+  <!--
+    Text and glyphs on Fluent2's accent fill (pinned to EditorColor.Primary in EditorTheme). Fluent2
+    bakes its text-on-accent color in when the theme loads (black in dark mode), so no resource override
+    reaches it; these styles outrank the theme's state setters instead. Disabled states keep Fluent2's.
+  -->
+  <Style Selector="Button.accent:not(:disabled) /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Foreground" Value="{DynamicResource EditorBrush.OnAccent}" />
+  </Style>
+  <Style Selector="ToggleButton:checked:not(:disabled) /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Foreground" Value="{DynamicResource EditorBrush.OnAccent}" />
+  </Style>
+  <Style Selector="CheckBox:not(:disabled) /template/ Path#CheckGlyph">
+    <Setter Property="Fill" Value="{DynamicResource EditorBrush.OnAccent}" />
+  </Style>
+  <Style Selector="RadioButton:not(:disabled) /template/ Ellipse#CheckGlyph">
+    <Setter Property="Fill" Value="{DynamicResource EditorBrush.OnAccent}" />
+  </Style>
+
+  <!--
+    Dialog backdrop: blur what is behind an open dialog (Avalonia 12.2 backdrop effects) under a light
+    slate scrim, in place of DialogHost's flat grey wash (its OverlayBackground falls back to an opaque
+    grey drawn at 56%). The cover's Fill is template-bound to OverlayBackground, so the scrim goes there.
+    DialogHost fades the cover's opacity in and out; it is raised to 1 while open because a backdrop
+    drawn at partial opacity leaves the sharp image ghosting through. Backends that cannot sample the
+    backdrop draw just the scrim.
+  -->
+  <Style Selector=":is(dh|DialogHost)">
+    <Setter Property="OverlayBackground" Value="{DynamicResource EditorBrush.Scrim}" />
+    <!-- The dialog surface. DialogHost otherwise takes the first theme key it finds, which resolves
+         to Fluent v1's SystemControlBackgroundAltHighBrush: pure black or white, off the slate palette.
+         Corners follow Fluent2's overlay radius; clipping keeps content inside them. -->
+    <Setter Property="Background" Value="{DynamicResource EditorBrush.Surface.Panel}" />
+    <Setter Property="dh:DialogHostStyle.BorderBrush" Value="{DynamicResource EditorBrush.Surface.Divider}" />
+    <Setter Property="dh:DialogHostStyle.BorderThickness" Value="1" />
+    <Setter Property="dh:DialogHostStyle.CornerRadius" Value="{DynamicResource OverlayCornerRadius}" />
+    <Setter Property="dh:DialogHostStyle.ClipToBounds" Value="True" />
+  </Style>
+  <Style Selector=":is(dh|DialogHost) /template/ Rectangle#PART_ContentCover">
+    <Setter Property="BackdropEffect">
+      <BlurEffect Radius="{StaticResource EditorDialogBackdropBlurRadius}" />
+    </Setter>
+  </Style>
+  <Style Selector=":is(dh|DialogHost)[IsOpen=True] /template/ Rectangle#PART_ContentCover">
+    <Setter Property="Opacity" Value="1" />
+  </Style>
+
+  <!--
+    Floating panel card (expanded layout's palette and inspector): a translucent panel fill over a blur of
+    the canvas behind it. ClipToBounds keeps the blur inside the rounded corners; without it the backdrop
+    is sampled for the square bounds and the corners show blurred.
+  -->
+  <Style Selector="Border.glassCard">
+    <Setter Property="Background" Value="{DynamicResource EditorBrush.Surface.Glass}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource EditorBrush.Surface.Divider}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource OverlayCornerRadius}" />
+    <Setter Property="ClipToBounds" Value="True" />
+    <Setter Property="BackdropEffect">
+      <BlurEffect Radius="{StaticResource EditorPanelBackdropBlurRadius}" />
+    </Setter>
+  </Style>
+
+  <!-- Menu bar: sits on the window background (slate, see SolidBackgroundFillColorBase in EditorTheme);
+       a divider separates it from the panels below, which share that color. -->
+  <Style Selector="Menu">
+    <Setter Property="BorderBrush" Value="{DynamicResource EditorBrush.Surface.Divider}" />
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
+    <Setter Property="CornerRadius" Value="0" />
+  </Style>
+  <!-- Fluent2 anchors a top-level drop-down to its item, which sits inside the bar's 4px item margin; as
+       placed, the drop-down's top edge landed 9px above the bar's bottom edge (measured, divider included).
+       Clear that, then leave a 4px gap. -->
+  <Style Selector="Menu > MenuItem /template/ Popup#PART_Popup">
+    <Setter Property="VerticalOffset" Value="13" />
   </Style>
 
   <!-- Compact-rail icon button: tighter than the Fluent default so all six fit across a 320px phone. -->
@@ -49,23 +136,6 @@
     <Setter Property="HorizontalContentAlignment" Value="Stretch" />
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="BorderBrush" Value="Transparent" />
-  </Style>
-
-  <!-- Accent button for a screen's single primary action. -->
-  <Style Selector="Button.primaryAction /template/ ContentPresenter#PART_ContentPresenter">
-    <Setter Property="Background" Value="{DynamicResource EditorBrush.Primary}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource EditorBrush.Primary}" />
-    <Setter Property="Foreground" Value="{DynamicResource EditorBrush.OnPrimary}" />
-  </Style>
-  <Style Selector="Button.primaryAction:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-    <Setter Property="Background" Value="{DynamicResource EditorBrush.PrimaryHover}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource EditorBrush.PrimaryHover}" />
-    <Setter Property="Foreground" Value="{DynamicResource EditorBrush.OnPrimary}" />
-  </Style>
-  <Style Selector="Button.primaryAction:pressed /template/ ContentPresenter#PART_ContentPresenter">
-    <Setter Property="Background" Value="{DynamicResource EditorBrush.PrimaryPressed}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource EditorBrush.PrimaryPressed}" />
-    <Setter Property="Foreground" Value="{DynamicResource EditorBrush.OnPrimary}" />
   </Style>
 
   <!-- Section heading above each group of drawer rows. -->
