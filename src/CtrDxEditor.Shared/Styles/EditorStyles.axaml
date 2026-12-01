@@ -87,6 +87,12 @@
     <Setter Property="BorderThickness" Value="0,0,0,1" />
     <Setter Property="CornerRadius" Value="0" />
   </Style>
+  <!-- Fluent2 anchors a top-level drop-down to its item, which sits inside the bar's 4px item margin; as
+       placed, the drop-down's top edge landed 9px above the bar's bottom edge (measured, divider included).
+       Clear that, then leave a 4px gap. -->
+  <Style Selector="Menu > MenuItem /template/ Popup#PART_Popup">
+    <Setter Property="VerticalOffset" Value="13" />
+  </Style>
 
   <!-- Compact-rail icon button: tighter than the Fluent default so all six fit across a 320px phone. -->
   <Style Selector="Button.railAction">
