@@ -330,7 +330,7 @@ namespace CtrDxEditor.Tests
                        ?? throw new InvalidOperationException("Could not locate src directory.");
             }
 
-            return Path.Combine(path, Path.Combine(parts));
+            return Path.Combine([path, .. parts]);
         }
     }
 }

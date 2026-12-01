@@ -91,7 +91,7 @@ namespace CtrDxEditor.Core.Editing
                 bezierT += sampleStep;
             }
 
-            List<ChainSprite> sprites = new(sampleCount + Math.Max(0, sampleCount - 1));
+            List<ChainSprite> sprites = [with(sampleCount + Math.Max(0, sampleCount - 1))];
             for (int i = 0; i < sampleCount; i++)
             {
                 double angle = i == 0 ? 0 : Angle(samples[i - 1], samples[i]);
