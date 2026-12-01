@@ -273,11 +273,12 @@
   <Color x:Key="stone-900">#1C1917</Color>
   <Color x:Key="stone-950">#0C0A09</Color>
 
+  <!-- Keyed Default/Dark like Fluent2's own dictionaries, not Light/Dark: Light falls back to Default,
+  but resources Fluent2 defines under Default resolve their colors as Default and never see a Light
+  dictionary, so overrides of theme keys (the accent shades below) would be skipped in light mode. -->
   <ResourceDictionary.ThemeDictionaries>
-    <ResourceDictionary x:Key="Light">
+    <ResourceDictionary x:Key="Default">
       <Color x:Key="EditorColor.Primary">#155DFC</Color>  <!-- blue-600 -->
-      <Color x:Key="EditorColor.PrimaryHover">#1447E6</Color>  <!-- blue-700 -->
-      <Color x:Key="EditorColor.PrimaryPressed">#193CB8</Color>  <!-- blue-800 -->
       <Color x:Key="EditorColor.PrimaryLow">#DBEAFE</Color>  <!-- blue-100 -->
       <Color x:Key="EditorColor.OnPrimary">#FFFFFF</Color>  <!-- white -->
       <Color x:Key="EditorColor.Danger">#E7000B</Color>  <!-- red-600 -->
@@ -327,12 +328,21 @@
       <Color x:Key="EditorColor.Selection">#BEDBFF</Color>  <!-- blue-200 -->
       <Color x:Key="EditorColor.SelectionHover">#8EC5FF</Color>  <!-- blue-300, drop target -->
 
+      <!-- Fluent2 accent, pinned to the app blue instead of the OS accent. Light mode fills (accent
+      buttons, checked boxes and toggles) use Dark1, so that one is EditorColor.Primary; the rest
+      step along the Tailwind ramp around it. -->
+      <StaticResource x:Key="SystemAccentColor" ResourceKey="blue-500" />
+      <StaticResource x:Key="SystemAccentColorLight1" ResourceKey="blue-400" />
+      <StaticResource x:Key="SystemAccentColorLight2" ResourceKey="blue-300" />
+      <StaticResource x:Key="SystemAccentColorLight3" ResourceKey="blue-200" />
+      <StaticResource x:Key="SystemAccentColorDark1" ResourceKey="EditorColor.Primary" />
+      <StaticResource x:Key="SystemAccentColorDark2" ResourceKey="blue-700" />
+      <StaticResource x:Key="SystemAccentColorDark3" ResourceKey="blue-800" />
+
     </ResourceDictionary>
 
     <ResourceDictionary x:Key="Dark">
       <Color x:Key="EditorColor.Primary">#2B7FFF</Color>  <!-- blue-500 -->
-      <Color x:Key="EditorColor.PrimaryHover">#51A2FF</Color>  <!-- blue-400 -->
-      <Color x:Key="EditorColor.PrimaryPressed">#155DFC</Color>  <!-- blue-600 -->
       <Color x:Key="EditorColor.PrimaryLow">#162456</Color>  <!-- blue-950 -->
       <Color x:Key="EditorColor.OnPrimary">#FFFFFF</Color>  <!-- white -->
       <Color x:Key="EditorColor.Danger">#E7000B</Color>  <!-- red-600 -->
@@ -382,13 +392,22 @@
       <Color x:Key="EditorColor.Selection">#193CB8</Color>  <!-- blue-800 -->
       <Color x:Key="EditorColor.SelectionHover">#1447E6</Color>  <!-- blue-700, drop target -->
 
+      <!-- Fluent2 accent, pinned to the app blue instead of the OS accent. Dark mode fills use Light2,
+      so that one is EditorColor.Primary; the rest step along the Tailwind ramp around it. Text on
+      these fills stays Fluent2's black (5.6:1 on blue-500); the theme resolves it statically. -->
+      <StaticResource x:Key="SystemAccentColor" ResourceKey="blue-700" />
+      <StaticResource x:Key="SystemAccentColorLight1" ResourceKey="blue-600" />
+      <StaticResource x:Key="SystemAccentColorLight2" ResourceKey="EditorColor.Primary" />
+      <StaticResource x:Key="SystemAccentColorLight3" ResourceKey="blue-400" />
+      <StaticResource x:Key="SystemAccentColorDark1" ResourceKey="blue-800" />
+      <StaticResource x:Key="SystemAccentColorDark2" ResourceKey="blue-900" />
+      <StaticResource x:Key="SystemAccentColorDark3" ResourceKey="blue-950" />
+
     </ResourceDictionary>
   </ResourceDictionary.ThemeDictionaries>
 
   <!-- Semantic brushes: the public theming API used across the app. -->
   <SolidColorBrush x:Key="EditorBrush.Primary" Color="{DynamicResource EditorColor.Primary}" />
-  <SolidColorBrush x:Key="EditorBrush.PrimaryHover" Color="{DynamicResource EditorColor.PrimaryHover}" />
-  <SolidColorBrush x:Key="EditorBrush.PrimaryPressed" Color="{DynamicResource EditorColor.PrimaryPressed}" />
   <SolidColorBrush x:Key="EditorBrush.PrimaryLow" Color="{DynamicResource EditorColor.PrimaryLow}" />
   <SolidColorBrush x:Key="EditorBrush.OnPrimary" Color="{DynamicResource EditorColor.OnPrimary}" />
   <SolidColorBrush x:Key="EditorBrush.Danger" Color="{DynamicResource EditorColor.Danger}" />
