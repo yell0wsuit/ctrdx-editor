@@ -80,6 +80,22 @@
     <Setter Property="Opacity" Value="1" />
   </Style>
 
+  <!--
+    Floating panel card (expanded layout's palette and inspector): a translucent panel fill over a blur of
+    the canvas behind it. ClipToBounds keeps the blur inside the rounded corners; without it the backdrop
+    is sampled for the square bounds and the corners show blurred.
+  -->
+  <Style Selector="Border.glassCard">
+    <Setter Property="Background" Value="{DynamicResource EditorBrush.Surface.Glass}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource EditorBrush.Surface.Divider}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource OverlayCornerRadius}" />
+    <Setter Property="ClipToBounds" Value="True" />
+    <Setter Property="BackdropEffect">
+      <BlurEffect Radius="{StaticResource EditorPanelBackdropBlurRadius}" />
+    </Setter>
+  </Style>
+
   <!-- Menu bar: sits on the window background (slate, see SolidBackgroundFillColorBase in EditorTheme);
        a divider separates it from the panels below, which share that color. -->
   <Style Selector="Menu">

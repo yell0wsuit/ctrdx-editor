@@ -43,7 +43,14 @@ namespace CtrDxEditor.Rendering
                 return;
             }
 
-            BadgeRenderer.DrawReadout(context, entries, ReadoutAnchor(v, kind, obj), Bounds.Size);
+            // Clamped into the visible viewport so the badge never slides under a floating panel.
+            Rect viewport = VisibleViewport;
+            Point anchor = ReadoutAnchor(v, kind, obj);
+            using (context.PushTransform(Matrix.CreateTranslation(viewport.X, viewport.Y)))
+            {
+                BadgeRenderer.DrawReadout(
+                    context, entries, new Point(anchor.X - viewport.X, anchor.Y - viewport.Y), viewport.Size);
+            }
         }
 
         /// <summary>
@@ -171,7 +178,7 @@ namespace CtrDxEditor.Rendering
                 // The waterline spans the level, so there is no "dragged point" to track horizontally.
                 // Centering on the viewport keeps the badge stable instead of skating with the cursor.
                 Vec2 surface = v.LevelToScreen(new Vec2(band.X, band.Y));
-                return new Point(Bounds.Width / 2, surface.Y);
+                return new Point(VisibleViewport.Center.X, surface.Y);
             }
 
             if (kind == DragKind.RopeLength && SelectedRopeGeometry() is { } rope)

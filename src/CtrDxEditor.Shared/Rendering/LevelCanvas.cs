@@ -315,7 +315,7 @@ namespace CtrDxEditor.Rendering
         {
             Vec2 point = _lastHoverLevel != default
                 ? _lastHoverLevel
-                : View.ScreenToLevel(new Vec2(Bounds.Width / 2, Bounds.Height / 2));
+                : View.ScreenToLevel(new Vec2(VisibleViewport.Center.X, VisibleViewport.Center.Y));
             return ((int)Math.Round(point.X), (int)Math.Round(point.Y));
         }
 
@@ -649,6 +649,12 @@ namespace CtrDxEditor.Rendering
                 return;
             }
 
+            if (change.Property == ViewportInsetsProperty)
+            {
+                HandleViewportInsetsChanged(change);
+                return;
+            }
+
             if (change.Property == ViewProperty)
             {
                 UpdateScrollState();
@@ -695,23 +701,9 @@ namespace CtrDxEditor.Rendering
                 return;
             }
 
-            Rect oldBounds = change.GetOldValue<Rect>();
-            Rect newBounds = change.GetNewValue<Rect>();
-            if (Document is { } doc
-                && oldBounds.Width > 0
-                && oldBounds.Height > 0
-                && newBounds.Width > 0
-                && newBounds.Height > 0)
-            {
-                View = ViewNavigation.ResizeViewport(
-                    View,
-                    doc.Width,
-                    doc.Height,
-                    oldBounds.Width,
-                    oldBounds.Height,
-                    newBounds.Width,
-                    newBounds.Height);
-            }
+            ReframeViewport(
+                ViewportFor(change.GetOldValue<Rect>().Size, ViewportInsets),
+                ViewportFor(change.GetNewValue<Rect>().Size, ViewportInsets));
             UpdateScrollState();
         }
 

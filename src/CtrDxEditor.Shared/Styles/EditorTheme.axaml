@@ -283,6 +283,7 @@
       <Color x:Key="EditorColor.OnPrimary">#FFFFFF</Color>  <!-- white -->
       <Color x:Key="EditorColor.OnAccent">#FFFFFF</Color>  <!-- white, 5.25:1 on blue-600 -->
       <Color x:Key="EditorColor.Scrim">#330F172B</Color>  <!-- slate-900 @ 20%: tint over the dialog backdrop blur -->
+      <Color x:Key="EditorColor.SurfaceGlass">#B8F8FAFC</Color>  <!-- slate-50 @ 72%: floating panel fill over the backdrop blur -->
       <!-- Fluent2's window/root background (behind the menu bar), on the editor panel slate instead of
       its neutral grey. Window and the browser root read it directly, so an app override reaches it. -->
       <StaticResource x:Key="SolidBackgroundFillColorBase" ResourceKey="EditorColor.SurfacePanel" />
@@ -352,6 +353,7 @@
       <Color x:Key="EditorColor.OnPrimary">#FFFFFF</Color>  <!-- white -->
       <Color x:Key="EditorColor.OnAccent">#020618</Color>  <!-- slate-950, 5.36:1 on blue-500 -->
       <Color x:Key="EditorColor.Scrim">#66020618</Color>  <!-- slate-950 @ 40%: tint over the dialog backdrop blur -->
+      <Color x:Key="EditorColor.SurfaceGlass">#B80F172B</Color>  <!-- slate-900 @ 72%: floating panel fill over the backdrop blur -->
       <!-- Fluent2's window/root background (behind the menu bar), on the editor panel slate instead of
       its neutral grey. Window and the browser root read it directly, so an app override reaches it. -->
       <StaticResource x:Key="SolidBackgroundFillColorBase" ResourceKey="EditorColor.SurfacePanel" />
@@ -422,6 +424,9 @@
   <SolidColorBrush x:Key="EditorBrush.OnPrimary" Color="{DynamicResource EditorColor.OnPrimary}" />
   <SolidColorBrush x:Key="EditorBrush.OnAccent" Color="{DynamicResource EditorColor.OnAccent}" />
   <SolidColorBrush x:Key="EditorBrush.Scrim" Color="{DynamicResource EditorColor.Scrim}" />
+  <SolidColorBrush x:Key="EditorBrush.Surface.Glass" Color="{DynamicResource EditorColor.SurfaceGlass}" />
+  <!-- Blur behind the expanded layout's floating palette and inspector cards (Border.glassCard). -->
+  <x:Double x:Key="EditorPanelBackdropBlurRadius">24</x:Double>
   <!-- Menus, flyouts, combo box lists and tooltips: one step above the panel surface, like Fluent2's popups. -->
   <SolidColorBrush x:Key="EditorBrush.Surface.Popup" Color="{DynamicResource EditorColor.SurfaceCard}" />
   <!--

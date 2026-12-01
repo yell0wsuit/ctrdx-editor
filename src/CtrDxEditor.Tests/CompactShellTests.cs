@@ -101,7 +101,7 @@ namespace CtrDxEditor.Tests
         {
             string view = File.ReadAllText(SourcePath("CtrDxEditor.Shared", "Views", "MainView.axaml"));
             int canvas = view.IndexOf("<render:LevelCanvas x:Name=\"Canvas\"", StringComparison.Ordinal);
-            int columnEnd = view.IndexOf("<Border Grid.Column=\"3\"", StringComparison.Ordinal);
+            int columnEnd = view.IndexOf("x:Name=\"InspectorPanel\"", StringComparison.Ordinal);
             int rail = view.IndexOf("<Border x:Name=\"CompactRail\"", StringComparison.Ordinal);
 
             Assert.True(canvas >= 0 && columnEnd > canvas);
@@ -113,6 +113,34 @@ namespace CtrDxEditor.Tests
                 "Grid.Row=",
                 view.AsSpan(rail, railEnd - rail),
                 StringComparison.Ordinal);
+            // The canvas grid spans the floating panels, so centring needs the canvas's viewport insets.
+            Assert.Contains(
+                "Margin=\"{Binding #Canvas.ViewportInsets}\"",
+                view.AsSpan(rail, railEnd - rail),
+                StringComparison.Ordinal);
+        }
+
+        /// <summary>
+        /// The expanded columns, the canvas's default viewport insets and the values MainView.Layout restores
+        /// after compact all describe the same floating-panel geometry.
+        /// </summary>
+        [Fact]
+        public void ExpandedGeometryMatchesBetweenMarkupAndLayoutCode()
+        {
+            string view = File.ReadAllText(SourcePath("CtrDxEditor.Shared", "Views", "MainView.axaml"));
+
+            Assert.Contains(
+                $"x:Name=\"ExpandedColumns\" Grid.Row=\"0\" ColumnDefinitions=\"{CtrDxEditor.Views.MainView.ExpandedColumnLayout}\"",
+                view,
+                StringComparison.Ordinal);
+            Avalonia.Thickness insets = CtrDxEditor.Views.MainView.ExpandedViewportInsets;
+            Assert.Contains(
+                $"ViewportInsets=\"{insets.Left},{insets.Top},{insets.Right},{insets.Bottom}\"",
+                view,
+                StringComparison.Ordinal);
+            string[] columns = CtrDxEditor.Views.MainView.ExpandedColumnLayout.Split(',');
+            Assert.Equal(insets.Left, double.Parse(columns[0], System.Globalization.CultureInfo.InvariantCulture));
+            Assert.Equal(insets.Right, double.Parse(columns[4], System.Globalization.CultureInfo.InvariantCulture));
         }
 
         /// <summary>Toasts move out of the compact chrome's way.</summary>
@@ -187,11 +215,12 @@ namespace CtrDxEditor.Tests
             Assert.DoesNotContain("tabs.Bounds.Height", layout, StringComparison.Ordinal);
         }
 
-        /// <summary>A laid-out canvas preserves its center when its bounds change.</summary>
+        /// <summary>A laid-out canvas preserves its center when its bounds (or viewport insets) change.</summary>
         [Fact]
         public void CanvasBoundsChangesResizeTheViewport()
         {
-            string canvas = File.ReadAllText(SourcePath("CtrDxEditor.Shared", "Rendering", "LevelCanvas.cs"));
+            string canvas = File.ReadAllText(SourcePath("CtrDxEditor.Shared", "Rendering", "LevelCanvas.cs"))
+                + File.ReadAllText(SourcePath("CtrDxEditor.Shared", "Rendering", "LevelCanvas.Viewport.cs"));
 
             Assert.Contains("ViewNavigation.ResizeViewport(", canvas, StringComparison.Ordinal);
             Assert.Contains("change.GetOldValue<Rect>()", canvas, StringComparison.Ordinal);

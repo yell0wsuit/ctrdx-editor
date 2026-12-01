@@ -6,7 +6,8 @@
         xmlns:icons="using:Material.Icons.Avalonia"
         x:Class="CtrDxEditor.Views.PaletteView"
         x:DataType="vm:EditorViewModel">
-  <Border Background="{DynamicResource EditorBrush.Surface.Panel}">
+  <!-- No fill of its own: the expanded layout's glass card or the compact sheet paints behind it. -->
+  <Border>
     <Grid RowDefinitions="Auto,*">
       <TextBox Grid.Row="0" Margin="6,6,6,4"
                IsVisible="{Binding HasDocument, FallbackValue=False}"
@@ -62,10 +63,15 @@
             </ItemsControl.ItemTemplate>
           </ItemsControl>
         </ScrollViewer>
-        <!-- Sticky overlay header: pinned at the top of the scroll area, text updated on scroll. -->
+        <!-- Sticky overlay header: pinned at the top of the scroll area, text updated on scroll. Frosted
+             like the panel card it sits in (glass fill over a blur of the rows scrolling beneath), so it
+             reads as part of the card instead of an opaque band of a different shade. -->
         <Border x:Name="StickyHeaderHost" VerticalAlignment="Top" IsHitTestVisible="False"
-                Background="{DynamicResource EditorBrush.Surface.Panel}"
+                Background="{DynamicResource EditorBrush.Surface.Glass}"
                 Padding="8,6" IsVisible="False">
+          <Border.BackdropEffect>
+            <BlurEffect Radius="{StaticResource EditorPanelBackdropBlurRadius}" />
+          </Border.BackdropEffect>
           <TextBlock x:Name="StickyHeaderText" FontWeight="Bold" TextWrapping="Wrap" />
         </Border>
       </Grid>
