@@ -1,9 +1,9 @@
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <!--
-    App-wide control styles that layer on top of FluentTheme.
+    App-wide control styles that layer on top of Fluent2Theme.
     Interactive states target the button's template part (PART_ContentPresenter)
-    so FluentTheme's own :pointerover/:pressed setters don't override the color.
+    so Fluent2Theme's own :pointerover/:pressed setters don't override the color.
   -->
 
   <!-- Destructive action button. -->
@@ -21,6 +21,16 @@
     <Setter Property="Background" Value="{DynamicResource EditorBrush.DangerPressed}" />
     <Setter Property="BorderBrush" Value="{DynamicResource EditorBrush.DangerPressed}" />
     <Setter Property="Foreground" Value="{DynamicResource EditorBrush.OnPrimary}" />
+  </Style>
+
+  <!--
+    Selected tree rows keep the Tailwind-blue list accent. Fluent2's :selected state repaints the
+    row's template part with a subtle fill taken from resources scoped to its ControlTheme, so
+    overriding TreeViewItemBackgroundSelected app-wide can't reach it; it also hides any container
+    Background (the layers panel sets one). Style setters outrank ControlTheme setters.
+  -->
+  <Style Selector="TreeViewItem:selected /template/ Border#PART_LayoutRoot">
+    <Setter Property="Background" Value="{DynamicResource SystemControlHighlightListAccentLowBrush}" />
   </Style>
 
   <!-- Compact-rail icon button: tighter than the Fluent default so all six fit across a 320px phone. -->
