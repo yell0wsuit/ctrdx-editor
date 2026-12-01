@@ -23,8 +23,11 @@
       <Setter Property="HorizontalContentAlignment" Value="Left" />
       <Setter Property="Cursor" Value="Hand" />
     </Style>
+    <!-- The header never shows the accent fill, so keep body text color in every state: the theme's
+    checked foreground is "text on accent", which is dark in dark mode and vanishes on the panel. -->
     <Style Selector="ToggleButton.segment-header /template/ ContentPresenter">
       <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
       <Setter Property="CornerRadius" Value="4" />
     </Style>
     <Style Selector="ToggleButton.segment-header:pointerover /template/ ContentPresenter">
