@@ -3,7 +3,7 @@
 # Usage: ./build_appimage.sh <version>
 # Run on Linux x64 to package the AppImage.
 #
-# Requirements: .NET 10 SDK, wget.
+# Requirements: .NET 11 SDK, wget.
 
 set -euo pipefail
 

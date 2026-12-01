@@ -16,10 +16,10 @@ dotnet run -c Release -- --describe            # print fixture sizes, no benchma
 Release is required — BenchmarkDotNet refuses to measure a Debug build.
 
 `SceneRenderBenchmarks` draws no art unless `CTRDX_CONTENT` points at an installed content folder (the one
-holding `images/`), such as the desktop build's `bin/<config>/net10.0/content`:
+holding `images/`), such as the desktop build's `bin/<config>/net11.0/content`:
 
 ```sh
-CTRDX_CONTENT=../CtrDxEditor.Desktop/bin/Debug/net10.0/content dotnet run -c Release -- --filter '*SceneRender*'
+CTRDX_CONTENT=../CtrDxEditor.Desktop/bin/Debug/net11.0/content dotnet run -c Release -- --filter '*SceneRender*'
 ```
 
 ## Levels

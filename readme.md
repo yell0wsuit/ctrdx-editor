@@ -112,14 +112,14 @@ The development of _Cut the Rope DX: Level Editor_ is an ongoing process, and co
 
 ### Building and running
 
-The editor is an [Avalonia](https://avaloniaui.net/) app targeting .NET 10. It ships two front-ends that share the same core: **Desktop** ([src/CtrDxEditor.Desktop](src/CtrDxEditor.Desktop)) and **Browser** ([src/CtrDxEditor.Browser](src/CtrDxEditor.Browser), WebAssembly).
+The editor is an [Avalonia](https://avaloniaui.net/) app targeting .NET 11. It ships two front-ends that share the same core: **Desktop** ([src/CtrDxEditor.Desktop](src/CtrDxEditor.Desktop)) and **Browser** ([src/CtrDxEditor.Browser](src/CtrDxEditor.Browser), WebAssembly).
 
 #### Prerequisites
 
-1. Install the [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/), version 10.0.302 or higher.
+1. Install the [.NET 11 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/), version 11.0.100 or higher.
 
 > [!note]
-> The minimum is pinned in `global.json` with `rollForward: latestFeature`, so newer 10.0.x SDKs work automatically. However, if your SDK is older than that, `dotnet` commands will fail with a version-mismatch error until you update.
+> The minimum is pinned in `global.json` with `rollForward: latestFeature`, so newer 11.0.x SDKs work automatically. However, if your SDK is older than that, `dotnet` commands will fail with a version-mismatch error until you update.
 
 2. Clone the repository:
 
