@@ -281,6 +281,7 @@
       <Color x:Key="EditorColor.Primary">#155DFC</Color>  <!-- blue-600 -->
       <Color x:Key="EditorColor.PrimaryLow">#DBEAFE</Color>  <!-- blue-100 -->
       <Color x:Key="EditorColor.OnPrimary">#FFFFFF</Color>  <!-- white -->
+      <Color x:Key="EditorColor.OnAccent">#FFFFFF</Color>  <!-- white, 5.25:1 on blue-600 -->
       <Color x:Key="EditorColor.Danger">#E7000B</Color>  <!-- red-600 -->
       <Color x:Key="EditorColor.DangerHover">#C10007</Color>  <!-- red-700 -->
       <Color x:Key="EditorColor.DangerPressed">#9F0712</Color>  <!-- red-800 -->
@@ -345,6 +346,7 @@
       <Color x:Key="EditorColor.Primary">#2B7FFF</Color>  <!-- blue-500 -->
       <Color x:Key="EditorColor.PrimaryLow">#162456</Color>  <!-- blue-950 -->
       <Color x:Key="EditorColor.OnPrimary">#FFFFFF</Color>  <!-- white -->
+      <Color x:Key="EditorColor.OnAccent">#020618</Color>  <!-- slate-950, 5.36:1 on blue-500 -->
       <Color x:Key="EditorColor.Danger">#E7000B</Color>  <!-- red-600 -->
       <Color x:Key="EditorColor.DangerHover">#FB2C36</Color>  <!-- red-500 -->
       <Color x:Key="EditorColor.DangerPressed">#C10007</Color>  <!-- red-700 -->
@@ -410,6 +412,7 @@
   <SolidColorBrush x:Key="EditorBrush.Primary" Color="{DynamicResource EditorColor.Primary}" />
   <SolidColorBrush x:Key="EditorBrush.PrimaryLow" Color="{DynamicResource EditorColor.PrimaryLow}" />
   <SolidColorBrush x:Key="EditorBrush.OnPrimary" Color="{DynamicResource EditorColor.OnPrimary}" />
+  <SolidColorBrush x:Key="EditorBrush.OnAccent" Color="{DynamicResource EditorColor.OnAccent}" />
   <SolidColorBrush x:Key="EditorBrush.Danger" Color="{DynamicResource EditorColor.Danger}" />
   <SolidColorBrush x:Key="EditorBrush.DangerText" Color="{DynamicResource EditorColor.DangerText}" />
   <SolidColorBrush x:Key="EditorBrush.SuccessLow" Color="{DynamicResource EditorColor.SuccessLow}" />
