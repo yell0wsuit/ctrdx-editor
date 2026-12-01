@@ -323,16 +323,9 @@
       <Color x:Key="EditorColor.OverlayOrbitPath">#2563EB</Color>      <!-- blue-600 -->
       <Color x:Key="EditorColor.OverlayTutorialArea">#A21CAF</Color>   <!-- fuchsia-700 -->
 
-      <!-- Fluent list-selection accent (ListBox/TreeView selected row) -> Tailwind blue.
-      Light tints so the dark row text stays readable. -->
-      <SolidColorBrush x:Key="SystemControlHighlightListAccentLowBrush" Color="#BEDBFF" />     <!-- blue-200, selected -->
-      <SolidColorBrush x:Key="SystemControlHighlightListAccentMediumBrush" Color="#8EC5FF" />  <!-- blue-300, selected+hover -->
-      <SolidColorBrush x:Key="SystemControlHighlightListAccentHighBrush" Color="#51A2FF" />    <!-- blue-400, selected+pressed -->
-      <SolidColorBrush x:Key="SystemControlHighlightAccentBrush" Color="#155DFC" />            <!-- blue-600, selection indicator -->
-
-      <!-- Fluent2 marks selected ListBox/TreeView rows with an accent pill; color it with the indicator blue. -->
-      <StaticResource x:Key="ListViewItemSelectionIndicatorFill" ResourceKey="SystemControlHighlightAccentBrush" />
-      <StaticResource x:Key="TreeViewItemSelectionIndicatorFill" ResourceKey="SystemControlHighlightAccentBrush" />
+      <!-- Selected list/tree row (layers panel). Light tints so the dark row text stays readable. -->
+      <Color x:Key="EditorColor.Selection">#BEDBFF</Color>  <!-- blue-200 -->
+      <Color x:Key="EditorColor.SelectionHover">#8EC5FF</Color>  <!-- blue-300, drop target -->
 
     </ResourceDictionary>
 
@@ -385,16 +378,9 @@
       <Color x:Key="EditorColor.OverlayOrbitPath">#93C5FD</Color>      <!-- blue-300, 8.37 -->
       <Color x:Key="EditorColor.OverlayTutorialArea">#F0ABFC</Color>   <!-- fuchsia-300, 10.13 -->
 
-      <!-- Fluent list-selection accent (ListBox/TreeView selected row) -> Tailwind blue.
-      Deep blues so the light row text stays readable. -->
-      <SolidColorBrush x:Key="SystemControlHighlightListAccentLowBrush" Color="#193CB8" />     <!-- blue-800, selected -->
-      <SolidColorBrush x:Key="SystemControlHighlightListAccentMediumBrush" Color="#1447E6" />  <!-- blue-700, selected+hover -->
-      <SolidColorBrush x:Key="SystemControlHighlightListAccentHighBrush" Color="#155DFC" />    <!-- blue-600, selected+pressed -->
-      <SolidColorBrush x:Key="SystemControlHighlightAccentBrush" Color="#2B7FFF" />            <!-- blue-500, selection indicator -->
-
-      <!-- Fluent2 marks selected ListBox/TreeView rows with an accent pill; color it with the indicator blue. -->
-      <StaticResource x:Key="ListViewItemSelectionIndicatorFill" ResourceKey="SystemControlHighlightAccentBrush" />
-      <StaticResource x:Key="TreeViewItemSelectionIndicatorFill" ResourceKey="SystemControlHighlightAccentBrush" />
+      <!-- Selected list/tree row (layers panel). Deep blues so the light row text stays readable. -->
+      <Color x:Key="EditorColor.Selection">#193CB8</Color>  <!-- blue-800 -->
+      <Color x:Key="EditorColor.SelectionHover">#1447E6</Color>  <!-- blue-700, drop target -->
 
     </ResourceDictionary>
   </ResourceDictionary.ThemeDictionaries>
@@ -416,6 +402,8 @@
   <SolidColorBrush x:Key="EditorBrush.Surface.Panel" Color="{DynamicResource EditorColor.SurfacePanel}" />
   <SolidColorBrush x:Key="EditorBrush.Surface.Divider" Color="{DynamicResource EditorColor.SurfaceDivider}" />
   <SolidColorBrush x:Key="EditorBrush.Surface.Card" Color="{DynamicResource EditorColor.SurfaceCard}" />
+  <SolidColorBrush x:Key="EditorBrush.Selection" Color="{DynamicResource EditorColor.Selection}" />
+  <SolidColorBrush x:Key="EditorBrush.SelectionHover" Color="{DynamicResource EditorColor.SelectionHover}" />
   <SolidColorBrush x:Key="EditorBrush.Surface.CardHover" Color="{DynamicResource EditorColor.SurfaceCardHover}" />
   <!-- Resting fill for controls whose theme animates Background into CardHover (Fluent2 ToggleButton).
   Plain Transparent is #00FFFFFF, and the per-channel blend from it passes through a light grey flash. -->
@@ -430,6 +418,10 @@
   <SolidColorBrush x:Key="EditorBrush.Diff.AddedStrong" Color="{DynamicResource EditorColor.DiffAddedStrong}" />
   <SolidColorBrush x:Key="EditorBrush.Diff.RemovedStrong" Color="{DynamicResource EditorColor.DiffRemovedStrong}" />
   <SolidColorBrush x:Key="EditorBrush.Diff.Gutter" Color="{DynamicResource EditorColor.DiffGutter}" />
+
+  <!-- Fluent2 marks selected ListBox/TreeView rows with an accent pill; draw it in the app primary blue. -->
+  <StaticResource x:Key="ListViewItemSelectionIndicatorFill" ResourceKey="EditorBrush.Primary" />
+  <StaticResource x:Key="TreeViewItemSelectionIndicatorFill" ResourceKey="EditorBrush.Primary" />
 
   <!--
   Avalonia.Controls.ColorPicker ships only Fluent v1 styles, and they reference keys Fluent2

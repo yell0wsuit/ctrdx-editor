@@ -31,7 +31,7 @@ namespace CtrDxEditor.Converters
 
             ThemeVariant variant = values.Count > 1 && values[1] is ThemeVariant tv ? tv : ThemeVariant.Default;
             return Application.Current is { } app
-                && app.TryGetResource("SystemControlHighlightListAccentLowBrush", variant, out object? brush)
+                && app.TryGetResource("EditorBrush.Selection", variant, out object? brush)
                 ? brush
                 : AvaloniaProperty.UnsetValue;
         }
