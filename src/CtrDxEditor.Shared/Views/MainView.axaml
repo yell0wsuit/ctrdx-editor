@@ -498,7 +498,7 @@
               </Setter>
             </Style>
             <Style Selector="TreeViewItem:selected">
-              <Setter Property="Background" Value="{DynamicResource SystemControlHighlightListAccentLowBrush}" />
+              <Setter Property="Background" Value="{DynamicResource EditorBrush.Selection}" />
             </Style>
             <Style Selector="Border.layer-row">
               <Setter Property="HorizontalAlignment" Value="Stretch" />
@@ -508,7 +508,7 @@
               <Setter Property="BorderBrush" Value="Transparent" />
             </Style>
             <Style Selector="Border.layer-row.drop-target">
-              <Setter Property="Background" Value="{DynamicResource SystemControlHighlightListAccentMediumBrush}" />
+              <Setter Property="Background" Value="{DynamicResource EditorBrush.SelectionHover}" />
             </Style>
             <Style Selector="ctl|MarqueeTextBlock.layer-name-display.active">
               <Setter Property="FontWeight" Value="Bold" />
