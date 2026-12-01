@@ -33,6 +33,24 @@
     <Setter Property="Background" Value="{DynamicResource EditorBrush.Selection}" />
   </Style>
 
+  <!--
+    Text and glyphs on Fluent2's accent fill (pinned to EditorColor.Primary in EditorTheme). Fluent2
+    bakes its text-on-accent color in when the theme loads (black in dark mode), so no resource override
+    reaches it; these styles outrank the theme's state setters instead. Disabled states keep Fluent2's.
+  -->
+  <Style Selector="Button.accent:not(:disabled) /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Foreground" Value="{DynamicResource EditorBrush.OnAccent}" />
+  </Style>
+  <Style Selector="ToggleButton:checked:not(:disabled) /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Foreground" Value="{DynamicResource EditorBrush.OnAccent}" />
+  </Style>
+  <Style Selector="CheckBox:not(:disabled) /template/ Path#CheckGlyph">
+    <Setter Property="Fill" Value="{DynamicResource EditorBrush.OnAccent}" />
+  </Style>
+  <Style Selector="RadioButton:not(:disabled) /template/ Ellipse#CheckGlyph">
+    <Setter Property="Fill" Value="{DynamicResource EditorBrush.OnAccent}" />
+  </Style>
+
   <!-- Compact-rail icon button: tighter than the Fluent default so all six fit across a 320px phone. -->
   <Style Selector="Button.railAction">
     <Setter Property="Padding" Value="8,4" />
