@@ -283,6 +283,9 @@
       <Color x:Key="EditorColor.OnPrimary">#FFFFFF</Color>  <!-- white -->
       <Color x:Key="EditorColor.OnAccent">#FFFFFF</Color>  <!-- white, 5.25:1 on blue-600 -->
       <Color x:Key="EditorColor.Scrim">#330F172B</Color>  <!-- slate-900 @ 20%: tint over the dialog backdrop blur -->
+      <!-- Fluent2's window/root background (behind the menu bar), on the editor panel slate instead of
+      its neutral grey. Window and the browser root read it directly, so an app override reaches it. -->
+      <StaticResource x:Key="SolidBackgroundFillColorBase" ResourceKey="EditorColor.SurfacePanel" />
       <Color x:Key="EditorColor.Danger">#E7000B</Color>  <!-- red-600 -->
       <Color x:Key="EditorColor.DangerHover">#C10007</Color>  <!-- red-700 -->
       <Color x:Key="EditorColor.DangerPressed">#9F0712</Color>  <!-- red-800 -->
@@ -349,6 +352,9 @@
       <Color x:Key="EditorColor.OnPrimary">#FFFFFF</Color>  <!-- white -->
       <Color x:Key="EditorColor.OnAccent">#020618</Color>  <!-- slate-950, 5.36:1 on blue-500 -->
       <Color x:Key="EditorColor.Scrim">#66020618</Color>  <!-- slate-950 @ 40%: tint over the dialog backdrop blur -->
+      <!-- Fluent2's window/root background (behind the menu bar), on the editor panel slate instead of
+      its neutral grey. Window and the browser root read it directly, so an app override reaches it. -->
+      <StaticResource x:Key="SolidBackgroundFillColorBase" ResourceKey="EditorColor.SurfacePanel" />
       <Color x:Key="EditorColor.Danger">#E7000B</Color>  <!-- red-600 -->
       <Color x:Key="EditorColor.DangerHover">#FB2C36</Color>  <!-- red-500 -->
       <Color x:Key="EditorColor.DangerPressed">#C10007</Color>  <!-- red-700 -->
@@ -416,6 +422,21 @@
   <SolidColorBrush x:Key="EditorBrush.OnPrimary" Color="{DynamicResource EditorColor.OnPrimary}" />
   <SolidColorBrush x:Key="EditorBrush.OnAccent" Color="{DynamicResource EditorColor.OnAccent}" />
   <SolidColorBrush x:Key="EditorBrush.Scrim" Color="{DynamicResource EditorColor.Scrim}" />
+  <!-- Menus, flyouts, combo box lists and tooltips: one step above the panel surface, like Fluent2's popups. -->
+  <SolidColorBrush x:Key="EditorBrush.Surface.Popup" Color="{DynamicResource EditorColor.SurfaceCard}" />
+  <!--
+  Popup surfaces on the editor palette instead of Fluent2's neutral greys. Fluent2 defines these keys
+  globally and its menu, flyout, combo box and tooltip templates read them dynamically, so these app-level
+  definitions take precedence (the menu-bar dropdown's border is template-set, so a Style could not).
+  -->
+  <StaticResource x:Key="MenuFlyoutPresenterBackground" ResourceKey="EditorBrush.Surface.Popup" />
+  <StaticResource x:Key="MenuFlyoutPresenterBorderBrush" ResourceKey="EditorBrush.Surface.Divider" />
+  <StaticResource x:Key="FlyoutPresenterBackground" ResourceKey="EditorBrush.Surface.Popup" />
+  <StaticResource x:Key="FlyoutThemeBorderBrush" ResourceKey="EditorBrush.Surface.Divider" />
+  <StaticResource x:Key="ComboBoxDropDownBackground" ResourceKey="EditorBrush.Surface.Popup" />
+  <StaticResource x:Key="ComboBoxDropDownBorderBrush" ResourceKey="EditorBrush.Surface.Divider" />
+  <StaticResource x:Key="AcrylicInAppFillColorDefaultBrush" ResourceKey="EditorBrush.Surface.Popup" />
+  <StaticResource x:Key="ToolTipBorderBrush" ResourceKey="EditorBrush.Surface.Divider" />
   <!-- Blur behind open dialogs (DialogHost's cover and the stacked-dialog DialogBackdrop). -->
   <x:Double x:Key="EditorDialogBackdropBlurRadius">16</x:Double>
   <SolidColorBrush x:Key="EditorBrush.Danger" Color="{DynamicResource EditorColor.Danger}" />

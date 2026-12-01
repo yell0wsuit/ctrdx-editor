@@ -80,6 +80,14 @@
     <Setter Property="Opacity" Value="1" />
   </Style>
 
+  <!-- Menu bar: sits on the window background (slate, see SolidBackgroundFillColorBase in EditorTheme);
+       a divider separates it from the panels below, which share that color. -->
+  <Style Selector="Menu">
+    <Setter Property="BorderBrush" Value="{DynamicResource EditorBrush.Surface.Divider}" />
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
+    <Setter Property="CornerRadius" Value="0" />
+  </Style>
+
   <!-- Compact-rail icon button: tighter than the Fluent default so all six fit across a 320px phone. -->
   <Style Selector="Button.railAction">
     <Setter Property="Padding" Value="8,4" />
