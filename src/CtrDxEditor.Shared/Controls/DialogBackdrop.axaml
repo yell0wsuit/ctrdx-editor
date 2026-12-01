@@ -1,6 +1,11 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="CtrDxEditor.Controls.DialogBackdrop"
-             Background="{DynamicResource DialogHostOverlayBackgroundMixinBrush}"
-             Opacity="0.56"
-             IsHitTestVisible="True" />
+             Background="{DynamicResource EditorBrush.Scrim}"
+             IsHitTestVisible="True">
+  <!-- Same blur and scrim as DialogHost's own cover (see EditorStyles.axaml), so a stacked dialog
+       treats the dialog under it the way the first dialog treats the editor. -->
+  <UserControl.BackdropEffect>
+    <BlurEffect Radius="{StaticResource EditorDialogBackdropBlurRadius}" />
+  </UserControl.BackdropEffect>
+</UserControl>
