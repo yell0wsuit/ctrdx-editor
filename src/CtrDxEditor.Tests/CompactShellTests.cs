@@ -130,15 +130,15 @@ namespace CtrDxEditor.Tests
             string view = File.ReadAllText(SourcePath("CtrDxEditor.Shared", "Views", "MainView.axaml"));
 
             Assert.Contains(
-                $"x:Name=\"ExpandedColumns\" Grid.Row=\"0\" ColumnDefinitions=\"{CtrDxEditor.Views.MainView.ExpandedColumnLayout}\"",
+                $"x:Name=\"ExpandedColumns\" Grid.Row=\"0\" ColumnDefinitions=\"{Views.MainView.ExpandedColumnLayout}\"",
                 view,
                 StringComparison.Ordinal);
-            Avalonia.Thickness insets = CtrDxEditor.Views.MainView.ExpandedViewportInsets;
+            Avalonia.Thickness insets = Views.MainView.ExpandedViewportInsets;
             Assert.Contains(
                 $"ViewportInsets=\"{insets.Left},{insets.Top},{insets.Right},{insets.Bottom}\"",
                 view,
                 StringComparison.Ordinal);
-            string[] columns = CtrDxEditor.Views.MainView.ExpandedColumnLayout.Split(',');
+            string[] columns = Views.MainView.ExpandedColumnLayout.Split(',');
             Assert.Equal(insets.Left, double.Parse(columns[0], System.Globalization.CultureInfo.InvariantCulture));
             Assert.Equal(insets.Right, double.Parse(columns[4], System.Globalization.CultureInfo.InvariantCulture));
         }
