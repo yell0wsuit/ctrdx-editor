@@ -42,7 +42,7 @@ namespace CtrDxEditor.Tests
         {
             Assert.NotEqual(ContentDownloader.AssetsUrl, ContentDownloader.WebpAssetsUrl);
             Assert.EndsWith("/ctrdx-webp.zip", ContentDownloader.WebpAssetsUrl);
-            Assert.StartsWith("https://github.com/yell0wsuit/ctrdx-assets/releases/", ContentDownloader.WebpAssetsUrl);
+            Assert.StartsWith("https://github.com/ctrh-org/ctrdx-assets/releases/", ContentDownloader.WebpAssetsUrl);
         }
     }
 }

@@ -9,7 +9,7 @@ This guideline applies to code and documentation contributions only. Game assets
 
 ## 📬 Submitting issues and feature requests
 
-To report bugs or request features, please [open an issue](https://github.com/yell0wsuit/ctrdx-editor/issues) and choose the appropriate category.
+To report bugs or request features, please [open an issue](https://github.com/ctrh-org/ctrdx-editor/issues) and choose the appropriate category.
 
 ## 🔀 Submitting pull requests
 
@@ -40,7 +40,7 @@ To report bugs or request features, please [open an issue](https://github.com/ye
 
 - Before submitting a **large pull request** or major change, open an issue first and select the appropriate category. After a review by our team, you can start your work.
 
-- Because the editor authors levels for [Cut the Rope: DX](https://github.com/yell0wsuit/cuttherope-dx), object behavior must **match the game's actual code**, which is the source of truth. When changing how an object is parsed, placed, or rendered, verify it against the game rather than guessing.
+- Because the editor authors levels for [Cut the Rope: DX](https://github.com/ctrh-org/cuttherope-dx), object behavior must **match the game's actual code**, which is the source of truth. When changing how an object is parsed, placed, or rendered, verify it against the game rather than guessing.
 
 - The editor must preserve a **lossless XML round-trip**: opening and re-saving a level must never rewrite layers or attributes the editor doesn't understand. Keep unknown data verbatim.
 

@@ -20,7 +20,7 @@
 // transfer in full and most of the saving disappears.
 //
 // The cache prefix must not collide with the game's. GitHub Pages project sites share the
-// yell0wsuit.github.io origin, Cache Storage is per-origin, and the game's activation deletes
+// ctrh-org.github.io origin, Cache Storage is per-origin, and the game's activation deletes
 // every cache whose name starts with "ctrdx-" but is not one of its own two. A prefix under
 // that would be purged whenever the game deploys.
 //

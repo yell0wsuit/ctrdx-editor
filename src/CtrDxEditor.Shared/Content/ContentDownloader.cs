@@ -13,11 +13,11 @@ namespace CtrDxEditor.Content
     {
         /// <summary>Direct URL for the latest downloadable asset bundle.</summary>
         public const string AssetsUrl =
-            "https://github.com/yell0wsuit/ctrdx-assets/releases/latest/download/ctrdx-assets-vk.zip";
+            "https://github.com/ctrh-org/ctrdx-assets/releases/latest/download/ctrdx-assets-vk.zip";
 
         /// <summary>Direct URL for the browser's WebP-sprite asset bundle (smaller download than the desktop bundle).</summary>
         public const string WebpAssetsUrl =
-            "https://github.com/yell0wsuit/ctrdx-assets/releases/latest/download/ctrdx-webp.zip";
+            "https://github.com/ctrh-org/ctrdx-assets/releases/latest/download/ctrdx-webp.zip";
 
         /// <summary>
         /// Downloads the asset bundle and installs it into <paramref name="destContentDir"/> for the
