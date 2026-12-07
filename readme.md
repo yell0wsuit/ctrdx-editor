@@ -14,7 +14,7 @@ Try the online version of the editor at <https://yell0wsuit.github.io/ctrdx-edit
 
 Inspired by @adriandrummis's [Cut the Rope Level Editor](https://popcap.nekoweb.org/editor/), it aims to be portable, lightweight, and streamlined to edit with.
 
-This project is a part of the [_Cut the Rope Home_](https://ctrhome.github.io/fan-projects/) fan project, created by [yell0wsuit](https://github.com/yell0wsuit), with help from [contributors](https://github.com/yell0wsuit/ctrdx-editor/graphs/contributors).
+This project is a part of the [_Cut the Rope Home_](https://ctrhome.github.io/fan-projects/) fan project, created by [yell0wsuit](https://github.com/yell0wsuit), with help from [contributors](https://github.com/ctrh-org/ctrdx-editor/graphs/contributors).
 
 The icon is designed by adriandrummis.
 
@@ -23,12 +23,12 @@ The icon is designed by adriandrummis.
 
 ### Related projects
 
-- [Cut the Rope: DX](https://github.com/yell0wsuit/cuttherope-dx): a fan-made enhancement of the PC version of Cut the Rope, aims to improve the original game's codebase, add new features, and enhance the overall gaming experience.
+- [Cut the Rope: DX](https://github.com/ctrh-org/cuttherope-dx): a fan-made enhancement of the PC version of Cut the Rope, aims to improve the original game's codebase, add new features, and enhance the overall gaming experience.
 - [Cut the Rope Level Editor](https://popcap.nekoweb.org/editor/): a Turbowarp-based level editor for Cut the Rope.
 
 ### Download
 
-Grab the latest release from the [Releases page](https://github.com/yell0wsuit/ctrdx-editor/releases/latest).
+Grab the latest release from the [Releases page](https://github.com/ctrh-org/ctrdx-editor/releases/latest).
 
 > [!NOTE]
 > Apps downloaded from the internet are usually flagged as "can't be opened" / "damaged" due to macOS security.
@@ -106,7 +106,7 @@ Grab the latest release from the [Releases page](https://github.com/yell0wsuit/c
 
 The development of _Cut the Rope DX: Level Editor_ is an ongoing process, and contributions are welcome! If you'd like to help out, please consider the following:
 
-- **Reporting issues**: If you encounter any bugs or issues, please report them on the [GitHub Issues page](https://github.com/yell0wsuit/ctrdx-editor/issues).
+- **Reporting issues**: If you encounter any bugs or issues, please report them on the [GitHub Issues page](https://github.com/ctrh-org/ctrdx-editor/issues).
 - **Feature requests**: If you have ideas for new features or improvements, feel free to submit a feature request through Issues.
 - **Contributing code**: If you're a developer and want to contribute code, please fork the repository and submit a pull request. Make sure to read the contribution guidelines in `CONTRIBUTING.md`.
 
@@ -124,7 +124,7 @@ The editor is an [Avalonia](https://avaloniaui.net/) app targeting .NET 10. It s
 2. Clone the repository:
 
     ```bash
-    git clone https://github.com/yell0wsuit/ctrdx-editor.git
+    git clone https://github.com/ctrh-org/ctrdx-editor.git
     cd ctrdx-editor
     ```
 
