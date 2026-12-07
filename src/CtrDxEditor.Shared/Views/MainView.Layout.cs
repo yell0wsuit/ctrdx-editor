@@ -15,6 +15,22 @@ namespace CtrDxEditor.Views
     {
         private LayoutMode _layoutMode = LayoutMode.Expanded;
 
+        /// <summary>
+        /// Expanded columns: the 200px palette and 280px inspector each plus an 8px card margin, with the
+        /// canvas spanning all of them underneath. Must match ExpandedColumns in MainView.axaml.
+        /// </summary>
+        public const string ExpandedColumnLayout = "208,0,*,0,288";
+
+        /// <summary>The canvas area under the floating panels in expanded mode. Must match the XAML default.</summary>
+        public static readonly Thickness ExpandedViewportInsets = new(208, 0, 288, 0);
+
+        /// <summary>
+        /// The palette's margin in expanded mode: its glass card's 8,8,0,8 margin plus the card's 1px border
+        /// and 4px of padding, so full-width palette content never paints over the border. Must match the
+        /// XAML default.
+        /// </summary>
+        private static readonly Thickness PaletteCardMargin = new(13, 13, 5, 13);
+
         private bool _touchSeen;
 
         /// <summary>
@@ -110,6 +126,9 @@ namespace CtrDxEditor.Views
                 MoveOutOfInspector(inspector, layers);
                 MoveOutOfInspector(inspector, properties);
                 columns.ColumnDefinitions = ColumnDefinitions.Parse("0,0,*,0,0");
+                // Nothing floats over the canvas in compact: the sheet paints the palette's surface.
+                palette.Margin = new Thickness(0);
+                _canvas.ViewportInsets = default;
 
                 ApplyCompactSafeAreaPadding();
             }
@@ -127,14 +146,18 @@ namespace CtrDxEditor.Views
 
                 RestoreToColumn(columns, palette, 0);
                 RestoreToInspector(inspector, layers, properties);
-                columns.ColumnDefinitions = ColumnDefinitions.Parse("200,1,*,1,280");
+                columns.ColumnDefinitions = ColumnDefinitions.Parse(ExpandedColumnLayout);
+                palette.Margin = PaletteCardMargin;
+                _canvas.ViewportInsets = ExpandedViewportInsets;
 
                 sheet.Margin = new Thickness(0);
                 // Insets and the narrow-phone nudge belong to the compact shell; the expanded rail sits
                 // under the menu bar, clear of both. Reset explicitly because the rail can survive the
                 // switch on touch, and would otherwise keep the placement of the width it left behind.
                 rail.Padding = new Thickness(0);
-                rail.Margin = new Thickness(0);
+                // Centred between the floating panels, like the XAML binding to the canvas insets that the
+                // compact placement code replaced with a local value.
+                rail.Margin = ExpandedViewportInsets;
                 rail.HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center;
                 tabs.Padding = new Thickness(0);
             }

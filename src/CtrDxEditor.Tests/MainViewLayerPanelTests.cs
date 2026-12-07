@@ -186,13 +186,13 @@ namespace CtrDxEditor.Tests
 
             Assert.Contains("Selector=\"TreeViewItem:selected\"", view, StringComparison.Ordinal);
             Assert.Contains("ActiveLayerBrushConverter.Instance", view, StringComparison.Ordinal);
-            Assert.Contains("SystemControlHighlightListAccentLowBrush", converter, StringComparison.Ordinal);
+            Assert.Contains("EditorBrush.Selection", converter, StringComparison.Ordinal);
             Assert.Contains("Selector=\"TextBlock.object-name.selected\"", view, StringComparison.Ordinal);
             Assert.Contains("Classes.object-name=\"True\"", view, StringComparison.Ordinal);
             Assert.Contains("<Classes.selected>", view, StringComparison.Ordinal);
             Assert.Contains("$parent[TreeView].SelectedItem", view, StringComparison.Ordinal);
             Assert.DoesNotContain("TreeViewItem:selected Border.object-row", view, StringComparison.Ordinal);
-            Assert.DoesNotContain("Selector=\"TreeViewItem:selected\">\n              <Setter Property=\"Background\" Value=\"{DynamicResource SystemControlHighlightListAccentLowBrush}\" />\n              <Setter Property=\"FontWeight\"", view, StringComparison.Ordinal);
+            Assert.DoesNotContain("Selector=\"TreeViewItem:selected\">\n              <Setter Property=\"Background\" Value=\"{DynamicResource EditorBrush.Selection}\" />\n              <Setter Property=\"FontWeight\"", view, StringComparison.Ordinal);
             Assert.DoesNotContain("Value=\"3,0,0,0\"", view, StringComparison.Ordinal);
         }
 

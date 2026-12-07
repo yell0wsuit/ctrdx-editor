@@ -75,11 +75,15 @@ namespace CtrDxEditor.Tests
             Assert.True(gate < draw, "The drag gate must precede drawing.");
         }
 
-        /// <summary>The canvas passes its own size so the plate can clamp into the viewport.</summary>
+        /// <summary>
+        /// The canvas passes its visible viewport so the plate clamps inside it, clear of the expanded
+        /// layout's floating panels.
+        /// </summary>
         [Fact]
-        public void ReadoutPassesCanvasBounds()
+        public void ReadoutClampsIntoTheVisibleViewport()
         {
-            Assert.Contains("Bounds.Size", ReadReadout(), StringComparison.Ordinal);
+            Assert.Contains("VisibleViewport", ReadReadout(), StringComparison.Ordinal);
+            Assert.Contains("viewport.Size", ReadReadout(), StringComparison.Ordinal);
         }
 
         /// <summary>A hand dial passes the active segment so the resolver reads the angle being edited.</summary>
