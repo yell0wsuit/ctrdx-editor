@@ -10,7 +10,7 @@
 
 _Cut the Rope DX: Level Editor_ is a standalone app for creating and editing levels for _Cut the Rope: DX_.
 
-Try the online version of the editor at <https://yell0wsuit.github.io/ctrdx-editor/>.
+Try the online version of the editor at <https://ctrh-org.github.io/ctrdx-editor/>.
 
 Inspired by @adriandrummis's [Cut the Rope Level Editor](https://popcap.nekoweb.org/editor/), it aims to be portable, lightweight, and streamlined to edit with.
 
