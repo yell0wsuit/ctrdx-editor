@@ -60,7 +60,7 @@ namespace CtrDxEditor.Views
         private void OnTopLevelKeyDown(object? sender, KeyEventArgs e)
         {
             if (TryRunShortcut(EditorShortcuts.ResolveCommand(
-                e.Key, e.KeyModifiers, CmdModifier, OperatingSystem.IsMacOS(), DialogOwnsKeyboard)))
+                e.Key, e.KeyModifiers, CmdModifier, OperatingSystem.IsMacOS(), DialogOwnsKeyboard, IsTextInputFocused(e.Source))))
             {
                 e.Handled = true;
             }

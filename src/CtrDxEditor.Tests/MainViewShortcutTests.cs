@@ -34,6 +34,15 @@ namespace CtrDxEditor.Tests
             Assert.Contains("EditorShortcuts.ResolveCommand(", source, StringComparison.Ordinal);
         }
 
+        /// <summary>The global chord handler tells the resolver about text focus, so fields keep Ctrl+A/C/V/Z.</summary>
+        [Fact]
+        public void GlobalChordsPassTextInputFocus()
+        {
+            string source = File.ReadAllText(SourcePath("CtrDxEditor.Shared", "Views", "MainView.Shortcuts.cs"));
+
+            Assert.Contains("DialogOwnsKeyboard, IsTextInputFocused(e.Source)", source, StringComparison.Ordinal);
+        }
+
         /// <summary>Edit menus and shortcuts share document-aware command availability.</summary>
         [Fact]
         public void EditCommandsUseDocumentAwareAvailability()
