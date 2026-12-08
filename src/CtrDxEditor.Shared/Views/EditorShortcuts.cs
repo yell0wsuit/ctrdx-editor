@@ -135,8 +135,8 @@ namespace CtrDxEditor.Views
         /// <summary>
         /// Resolves a no-modifier editor key. Delete maps to <see cref="EditorShortcut.Delete"/> and Space toggles
         /// animation preview, both only when no text input is focused (so they still edit the field's text and
-        /// Space activates focused controls). Escape maps to <see cref="EditorShortcut.LeaveTextInput"/> only when
-        /// a text input is focused. Returns <see cref="EditorShortcut.None"/> for command-modifier chords.
+        /// Space activates focused controls). Enter without modifiers maps to <see cref="EditorShortcut.LeaveTextInput"/>
+        /// only when a text input is focused; Shift+Enter is left to the field as a new line. Returns <see cref="EditorShortcut.None"/> for command-modifier chords.
         /// </summary>
         public static EditorShortcut ResolveLocal(Key key, KeyModifiers modifiers, bool textInputFocused)
         {
@@ -145,7 +145,7 @@ namespace CtrDxEditor.Views
             {
                 Key.Delete when !textInputFocused => EditorShortcut.Delete,
                 Key.Space when modifiers == KeyModifiers.None && !textInputFocused => EditorShortcut.ToggleAnimationPreview,
-                Key.Escape when modifiers == KeyModifiers.None && textInputFocused => EditorShortcut.LeaveTextInput,
+                Key.Enter when modifiers == KeyModifiers.None && textInputFocused => EditorShortcut.LeaveTextInput,
                 _ => EditorShortcut.None,
             };
 #pragma warning restore IDE0072

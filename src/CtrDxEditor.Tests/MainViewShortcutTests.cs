@@ -34,6 +34,19 @@ namespace CtrDxEditor.Tests
             Assert.Contains("EditorShortcuts.ResolveCommand(", source, StringComparison.Ordinal);
         }
 
+        /// <summary>
+        /// Enter is resolved in the tunnel phase, before a multi-line TextBox can turn it into a new line, and
+        /// the bubble handler skips it so it never resolves twice.
+        /// </summary>
+        [Fact]
+        public void EnterIsResolvedBeforeTheFocusedField()
+        {
+            string source = File.ReadAllText(SourcePath("CtrDxEditor.Shared", "Views", "MainView.Shortcuts.cs"));
+
+            Assert.Contains("AddHandler(KeyDownEvent, OnTunnelEnterKeyDown, RoutingStrategies.Tunnel)", source, StringComparison.Ordinal);
+            Assert.Contains("if (e.Key != Key.Enter)", source, StringComparison.Ordinal);
+        }
+
         /// <summary>The global chord handler tells the resolver about text focus, so fields keep Ctrl+A/C/V/Z.</summary>
         [Fact]
         public void GlobalChordsPassTextInputFocus()
