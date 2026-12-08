@@ -119,7 +119,8 @@ namespace CtrDxEditor.Views
         }
 
         /// <summary>
-        /// Resolves a no-modifier editor key. Delete maps to <see cref="EditorShortcut.Delete"/>; Space toggles
+        /// Resolves a no-modifier editor key. Delete maps to <see cref="EditorShortcut.Delete"/>, and so does
+        /// Backspace when no text input is focused; Space toggles
         /// animation preview only when no text input is focused (so it still types spaces and activates focused
         /// controls). Returns <see cref="EditorShortcut.None"/> for command-modifier chords.
         /// </summary>
@@ -128,6 +129,7 @@ namespace CtrDxEditor.Views
 #pragma warning disable IDE0072
             return key switch
             {
+                Key.Back when !textInputFocused => EditorShortcut.Delete,
                 Key.Delete => EditorShortcut.Delete,
                 Key.Space when modifiers == KeyModifiers.None && !textInputFocused => EditorShortcut.ToggleAnimationPreview,
                 _ => EditorShortcut.None,

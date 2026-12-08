@@ -98,7 +98,7 @@ Grab the latest release from the [Releases page](https://github.com/ctrh-org/ctr
 | Undo / Redo              | <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd> (<kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> on macOS) |
 | Cut / Copy / Paste       | <kbd>Ctrl</kbd>+<kbd>X</kbd> / <kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>Ctrl</kbd>+<kbd>V</kbd>                        |
 | Select all               | <kbd>Ctrl</kbd>+<kbd>A</kbd>                                                                                      |
-| Delete selection         | <kbd>Delete</kbd>                                                                                                 |
+| Delete selection         | <kbd>Delete</kbd> / <kbd>Backspace</kbd>                                                                          |
 | Zoom in / out / fit      | <kbd>Ctrl</kbd>+<kbd>+</kbd> / <kbd>Ctrl</kbd>+<kbd>-</kbd> / <kbd>Ctrl</kbd>+<kbd>0</kbd>                        |
 | Toggle animation preview | <kbd>Space</kbd>                                                                                                  |
 

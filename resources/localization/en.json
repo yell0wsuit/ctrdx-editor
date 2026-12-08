@@ -406,7 +406,7 @@
 
     "Guide.Article.keyboard-shortcuts.Title": "Keyboard shortcuts",
     "Guide.Article.keyboard-shortcuts.Summary": "Use the editor's global file, editing, preview, and zoom commands.",
-    "Guide.Article.keyboard-shortcuts.SearchTerms": "ctrl shift p|command shift p|ctrl p|command p|hotkeys|keys|space|delete|f2|tutorial text",
+    "Guide.Article.keyboard-shortcuts.SearchTerms": "ctrl shift p|command shift p|ctrl p|command p|hotkeys|keys|space|delete|backspace|f2|tutorial text",
     "Guide.Article.keyboard-shortcuts.Platform.Note": "Use Command instead of Ctrl on macOS. Ctrl/Command-Shift-Z is redo everywhere; Ctrl-Y is an extra redo binding on Windows and Linux only. These chords are ignored while a dialog is open, so the dialog's own text fields keep them.",
     "Guide.Article.keyboard-shortcuts.Shortcut.New.Action": "New level",
     "Guide.Article.keyboard-shortcuts.Shortcut.New.Keys": "Ctrl/⌘ N",
@@ -431,7 +431,7 @@
     "Guide.Article.keyboard-shortcuts.Shortcut.SelectAll.Action": "Select all in active layer",
     "Guide.Article.keyboard-shortcuts.Shortcut.SelectAll.Keys": "Ctrl/⌘ A",
     "Guide.Article.keyboard-shortcuts.Shortcut.Delete.Action": "Delete selection",
-    "Guide.Article.keyboard-shortcuts.Shortcut.Delete.Keys": "Delete",
+    "Guide.Article.keyboard-shortcuts.Shortcut.Delete.Keys": "Delete or Backspace",
     "Guide.Article.keyboard-shortcuts.Shortcut.Zoom.Action": "Zoom in / out / fit",
     "Guide.Article.keyboard-shortcuts.Shortcut.Zoom.Keys": "Ctrl/⌘ + / - / 0",
     "Guide.Article.keyboard-shortcuts.Shortcut.Animation.Action": "Toggle animation preview",

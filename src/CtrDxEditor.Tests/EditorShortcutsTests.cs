@@ -124,6 +124,23 @@ namespace CtrDxEditor.Tests
                 EditorShortcuts.ResolveLocal(Key.Space, KeyModifiers.None, textInputFocused: false));
         }
 
+        /// <summary>Backspace deletes the selection like Delete, so Mac laptops without a Delete key can delete.</summary>
+        [Fact]
+        public void BackspaceMapsToDelete()
+        {
+            Assert.Equal(EditorShortcut.Delete, EditorShortcuts.ResolveLocal(Key.Back, KeyModifiers.None, textInputFocused: false));
+        }
+
+        /// <summary>
+        /// Backspace yields to a focused text input: in an empty field the TextBox leaves it unhandled, and it
+        /// must not fall through and delete the selected object.
+        /// </summary>
+        [Fact]
+        public void BackspaceYieldsToTextInput()
+        {
+            Assert.Equal(EditorShortcut.None, EditorShortcuts.ResolveLocal(Key.Back, KeyModifiers.None, textInputFocused: true));
+        }
+
         /// <summary>Space toggles preview only when no text input is focused, so it still types spaces in fields.</summary>
         [Fact]
         public void SpaceYieldsToTextInput()
