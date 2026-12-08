@@ -151,7 +151,6 @@ namespace CtrDxEditor.Views
 #pragma warning restore IDE0072
         }
 
-
         private static bool IsTextEditingKey(Key key)
         {
             return key is Key.A or Key.C or Key.X or Key.V or Key.Z or Key.Y;
