@@ -21,18 +21,40 @@ namespace CtrDxEditor.Views
         private static readonly KeyModifiers CmdModifier =
             OperatingSystem.IsMacOS() ? KeyModifiers.Meta : KeyModifiers.Control;
 
-        // Delete and Space stay on the bubble path so they yield to text editing and focused-button
-        // activation: a focused TextBox marks them Handled first, and this handler (handledEventsToo defaults
-        // false) never sees them - which is exactly what we want.
+        // Delete and Space stay on the bubble path so they yield to text editing and focused-button activation:
+        // a focused TextBox marks them Handled first, and this handler (handledEventsToo defaults false) never
+        // sees them - which is exactly what we want.
+        //
+        // Enter is the exception and runs in the tunnel phase: a multi-line field (AcceptsReturn) would
+        // otherwise insert a new line and swallow it. Taking it first gives every field the same rule - Enter
+        // leaves, Shift+Enter falls through to the field as a new line. Inputs with their own Enter (inline
+        // tutorial text, layer rename) commit on losing focus, so leaving them this way commits too.
         private void WireLocalShortcuts()
         {
             KeyDown += (_, e) =>
             {
-                if (TryRunShortcut(EditorShortcuts.ResolveLocal(e.Key, e.KeyModifiers, IsTextInputFocused(e.Source))))
+                if (e.Key != Key.Enter)
                 {
-                    e.Handled = true;
+                    RunLocalShortcut(e);
                 }
             };
+            AddHandler(KeyDownEvent, OnTunnelEnterKeyDown, RoutingStrategies.Tunnel);
+        }
+
+        private void OnTunnelEnterKeyDown(object? sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Enter && !_touchSeen)
+            {
+                RunLocalShortcut(e);
+            }
+        }
+
+        private void RunLocalShortcut(KeyEventArgs e)
+        {
+            if (TryRunShortcut(EditorShortcuts.ResolveLocal(e.Key, e.KeyModifiers, IsTextInputFocused(e.Source))))
+            {
+                e.Handled = true;
+            }
         }
 
         // Registers the command chords at the TopLevel in the tunnel phase, before any focused child can
@@ -60,7 +82,7 @@ namespace CtrDxEditor.Views
         private void OnTopLevelKeyDown(object? sender, KeyEventArgs e)
         {
             if (TryRunShortcut(EditorShortcuts.ResolveCommand(
-                e.Key, e.KeyModifiers, CmdModifier, OperatingSystem.IsMacOS(), DialogOwnsKeyboard)))
+                e.Key, e.KeyModifiers, CmdModifier, OperatingSystem.IsMacOS(), DialogOwnsKeyboard, IsTextInputFocused(e.Source))))
             {
                 e.Handled = true;
             }
@@ -141,6 +163,11 @@ namespace CtrDxEditor.Views
                 case EditorShortcut.ToggleAnimationPreview when DataContext is EditorViewModel { CanToggleAnimationPreview: true } previewVm:
                     previewVm.ToggleAnimationPreviewAll();
                     return true;
+                // Fields write through on every keystroke, so leaving keeps the edit; NumericUpDown commits its
+                // typed text when it loses focus. A dialog's own fields are left alone: Enter belongs to it.
+                case EditorShortcut.LeaveTextInput when !IsDialogOpen:
+                    _ = _canvas.Focus();
+                    return true;
                 case EditorShortcut.None:
                 case EditorShortcut.Save:
                 case EditorShortcut.SaveAs:
@@ -158,6 +185,7 @@ namespace CtrDxEditor.Views
                 case EditorShortcut.ZoomFit:
                 case EditorShortcut.Delete:
                 case EditorShortcut.ToggleAnimationPreview:
+                case EditorShortcut.LeaveTextInput:
                 default:
                     return false;
             }

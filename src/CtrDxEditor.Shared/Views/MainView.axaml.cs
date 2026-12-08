@@ -427,6 +427,7 @@ namespace CtrDxEditor.Views
             // (it is not yet in the visual tree), which is why the initial "Saving…" toast went missing.
             _ = Notifications();
             RegisterGlobalShortcuts();
+            RegisterTextInputFocusReturn();
             RegisterLevelDrop();
         }
 
@@ -434,6 +435,7 @@ namespace CtrDxEditor.Views
         protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
         {
             UnregisterGlobalShortcuts();
+            UnregisterTextInputFocusReturn();
             UnregisterLevelDrop();
             _paletteDrag.Cancel();
             _animationPreviewTimer.Stop();
