@@ -157,6 +157,23 @@ namespace CtrDxEditor.Tests
             Assert.Equal(EditorShortcut.None, EditorShortcuts.ResolveLocal(Key.Delete, KeyModifiers.None, textInputFocused: true));
         }
 
+        /// <summary>Escape in a focused text input leaves it.</summary>
+        [Fact]
+        public void EscapeLeavesFocusedTextInput()
+        {
+            Assert.Equal(
+                EditorShortcut.LeaveTextInput,
+                EditorShortcuts.ResolveLocal(Key.Escape, KeyModifiers.None, textInputFocused: true));
+        }
+
+        /// <summary>Escape outside a text input, or with a modifier, is not a shortcut.</summary>
+        [Fact]
+        public void EscapeOutsideTextInputIsNotAShortcut()
+        {
+            Assert.Equal(EditorShortcut.None, EditorShortcuts.ResolveLocal(Key.Escape, KeyModifiers.None, textInputFocused: false));
+            Assert.Equal(EditorShortcut.None, EditorShortcuts.ResolveLocal(Key.Escape, KeyModifiers.Shift, textInputFocused: true));
+        }
+
         /// <summary>Delete and unmodified Space resolve to their editor actions.</summary>
         [Fact]
         public void ResolveLocalMapsDeleteAndSpace()

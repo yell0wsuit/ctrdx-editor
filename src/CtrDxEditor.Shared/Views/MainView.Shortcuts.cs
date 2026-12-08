@@ -21,9 +21,10 @@ namespace CtrDxEditor.Views
         private static readonly KeyModifiers CmdModifier =
             OperatingSystem.IsMacOS() ? KeyModifiers.Meta : KeyModifiers.Control;
 
-        // Delete and Space stay on the bubble path so they yield to text editing and focused-button
+        // Delete, Space and Escape stay on the bubble path so they yield to text editing and focused-button
         // activation: a focused TextBox marks them Handled first, and this handler (handledEventsToo defaults
-        // false) never sees them - which is exactly what we want.
+        // false) never sees them - which is exactly what we want. The same goes for inputs with their own
+        // Escape (inline tutorial text, layer rename), which cancel and mark it Handled.
         private void WireLocalShortcuts()
         {
             KeyDown += (_, e) =>
@@ -141,6 +142,11 @@ namespace CtrDxEditor.Views
                 case EditorShortcut.ToggleAnimationPreview when DataContext is EditorViewModel { CanToggleAnimationPreview: true } previewVm:
                     previewVm.ToggleAnimationPreviewAll();
                     return true;
+                // Fields write through on every keystroke, so leaving keeps the edit; NumericUpDown commits its
+                // typed text when it loses focus. A dialog's own fields are left alone: Escape belongs to it.
+                case EditorShortcut.LeaveTextInput when !IsDialogOpen:
+                    _ = _canvas.Focus();
+                    return true;
                 case EditorShortcut.None:
                 case EditorShortcut.Save:
                 case EditorShortcut.SaveAs:
@@ -158,6 +164,7 @@ namespace CtrDxEditor.Views
                 case EditorShortcut.ZoomFit:
                 case EditorShortcut.Delete:
                 case EditorShortcut.ToggleAnimationPreview:
+                case EditorShortcut.LeaveTextInput:
                 default:
                     return false;
             }
