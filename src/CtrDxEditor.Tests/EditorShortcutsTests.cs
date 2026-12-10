@@ -118,31 +118,68 @@ namespace CtrDxEditor.Tests
         [Fact]
         public void ResolveLocalMapsDeleteAndSpace()
         {
-            Assert.Equal(EditorShortcut.Delete, EditorShortcuts.ResolveLocal(Key.Delete, KeyModifiers.None, textInputFocused: false));
+            Assert.Equal(EditorShortcut.Delete, EditorShortcuts.ResolveLocal(Key.Delete, KeyModifiers.None, textInputFocused: false, deleteKey: Key.Delete));
             Assert.Equal(
                 EditorShortcut.ToggleAnimationPreview,
-                EditorShortcuts.ResolveLocal(Key.Space, KeyModifiers.None, textInputFocused: false));
+                EditorShortcuts.ResolveLocal(Key.Space, KeyModifiers.None, textInputFocused: false, deleteKey: Key.Delete));
+        }
+
+        /// <summary>Each platform gets one delete key: Backspace on macOS and in the browser, Delete elsewhere.</summary>
+        [Theory]
+        [InlineData(true, false, Key.Back)]
+        [InlineData(false, true, Key.Back)]
+        [InlineData(false, false, Key.Delete)]
+        public void DeleteKeyDependsOnPlatform(bool isMacOS, bool isBrowser, Key expected)
+        {
+            Assert.Equal(expected, EditorShortcuts.DeleteKeyFor(isMacOS, isBrowser));
+        }
+
+        /// <summary>With Backspace as the platform delete key, Backspace deletes and Delete does nothing.</summary>
+        [Fact]
+        public void BackspacePlatformDeletesOnlyOnBackspace()
+        {
+            Assert.Equal(EditorShortcut.Delete, EditorShortcuts.ResolveLocal(Key.Back, KeyModifiers.None, textInputFocused: false, deleteKey: Key.Back));
+            Assert.Equal(EditorShortcut.None, EditorShortcuts.ResolveLocal(Key.Delete, KeyModifiers.None, textInputFocused: false, deleteKey: Key.Back));
+        }
+
+        /// <summary>With Delete as the platform delete key, Backspace does nothing.</summary>
+        [Fact]
+        public void DeletePlatformIgnoresBackspace()
+        {
+            Assert.Equal(EditorShortcut.None, EditorShortcuts.ResolveLocal(Key.Back, KeyModifiers.None, textInputFocused: false, deleteKey: Key.Delete));
+        }
+
+        /// <summary>
+        /// The delete key yields to a focused text input: in an empty field the TextBox leaves it unhandled, and
+        /// it must not fall through and delete the selected object.
+        /// </summary>
+        [Theory]
+        [InlineData(Key.Back)]
+        [InlineData(Key.Delete)]
+        public void DeleteKeyYieldsToTextInput(Key deleteKey)
+        {
+            Assert.Equal(EditorShortcut.None, EditorShortcuts.ResolveLocal(deleteKey, KeyModifiers.None, textInputFocused: true, deleteKey: deleteKey));
         }
 
         /// <summary>Space toggles preview only when no text input is focused, so it still types spaces in fields.</summary>
         [Fact]
         public void SpaceYieldsToTextInput()
         {
-            Assert.Equal(EditorShortcut.None, EditorShortcuts.ResolveLocal(Key.Space, KeyModifiers.None, textInputFocused: true));
+            Assert.Equal(EditorShortcut.None, EditorShortcuts.ResolveLocal(Key.Space, KeyModifiers.None, textInputFocused: true, deleteKey: Key.Delete));
         }
 
         /// <summary>A modified Space (e.g. Ctrl+Space) is not the preview toggle.</summary>
         [Fact]
         public void ModifiedSpaceIsNotAShortcut()
         {
-            Assert.Equal(EditorShortcut.None, EditorShortcuts.ResolveLocal(Key.Space, KeyModifiers.Control, textInputFocused: false));
+            Assert.Equal(EditorShortcut.None, EditorShortcuts.ResolveLocal(Key.Space, KeyModifiers.Control, textInputFocused: false, deleteKey: Key.Delete));
         }
 
         /// <summary>The local resolver ignores command chords so it can't double-fire with the global handler.</summary>
         [Fact]
         public void ResolveLocalIgnoresCommandChords()
         {
-            Assert.Equal(EditorShortcut.None, EditorShortcuts.ResolveLocal(Key.S, KeyModifiers.Control, textInputFocused: false));
+            Assert.Equal(EditorShortcut.None, EditorShortcuts.ResolveLocal(Key.S, KeyModifiers.Control, textInputFocused: false, deleteKey: Key.Delete));
         }
     }
 }
