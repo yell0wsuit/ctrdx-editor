@@ -59,7 +59,7 @@ namespace CtrDxEditor.Views
         public static string Paste { get; } = $"{Mod} V";
 
         /// <summary>Localized platform shortcut text for deleting the selected object.</summary>
-        public static string Delete { get; } = "Delete / Backspace";
+        public static string Delete { get; } = OperatingSystem.IsMacOS() || OperatingSystem.IsBrowser() ? "Backspace" : "Delete";
 
         /// <summary>Localized platform shortcut text for toggling live animation preview.</summary>
         public static string AnimationPreview { get; } = "Space";

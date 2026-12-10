@@ -21,6 +21,10 @@ namespace CtrDxEditor.Views
         private static readonly KeyModifiers CmdModifier =
             OperatingSystem.IsMacOS() ? KeyModifiers.Meta : KeyModifiers.Control;
 
+        // The key that deletes the selection: Backspace on macOS and in the browser, Delete elsewhere.
+        private static readonly Key PlatformDeleteKey =
+            EditorShortcuts.DeleteKeyFor(OperatingSystem.IsMacOS(), OperatingSystem.IsBrowser());
+
         // Delete and Space stay on the bubble path so they yield to text editing and focused-button
         // activation: a focused TextBox marks them Handled first, and this handler (handledEventsToo defaults
         // false) never sees them - which is exactly what we want.
@@ -28,7 +32,7 @@ namespace CtrDxEditor.Views
         {
             KeyDown += (_, e) =>
             {
-                if (TryRunShortcut(EditorShortcuts.ResolveLocal(e.Key, e.KeyModifiers, IsTextInputFocused(e.Source))))
+                if (TryRunShortcut(EditorShortcuts.ResolveLocal(e.Key, e.KeyModifiers, IsTextInputFocused(e.Source), PlatformDeleteKey)))
                 {
                     e.Handled = true;
                 }

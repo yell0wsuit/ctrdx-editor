@@ -431,7 +431,7 @@
     "Guide.Article.keyboard-shortcuts.Shortcut.SelectAll.Action": "Select all in active layer",
     "Guide.Article.keyboard-shortcuts.Shortcut.SelectAll.Keys": "Ctrl/⌘ A",
     "Guide.Article.keyboard-shortcuts.Shortcut.Delete.Action": "Delete selection",
-    "Guide.Article.keyboard-shortcuts.Shortcut.Delete.Keys": "Delete or Backspace",
+    "Guide.Article.keyboard-shortcuts.Shortcut.Delete.Keys": "Delete by default or Backspace for macOS and browser",
     "Guide.Article.keyboard-shortcuts.Shortcut.Zoom.Action": "Zoom in / out / fit",
     "Guide.Article.keyboard-shortcuts.Shortcut.Zoom.Keys": "Ctrl/⌘ + / - / 0",
     "Guide.Article.keyboard-shortcuts.Shortcut.Animation.Action": "Toggle animation preview",

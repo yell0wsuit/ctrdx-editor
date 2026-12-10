@@ -119,18 +119,40 @@ namespace CtrDxEditor.Views
         }
 
         /// <summary>
-        /// Resolves a no-modifier editor key. Delete maps to <see cref="EditorShortcut.Delete"/>, and so does
-        /// Backspace when no text input is focused; Space toggles
-        /// animation preview only when no text input is focused (so it still types spaces and activates focused
-        /// controls). Returns <see cref="EditorShortcut.None"/> for command-modifier chords.
+        /// The key that deletes the selection on a platform: Backspace on macOS and in the browser, Delete on
+        /// Windows and Linux. Mac laptop keyboards have no Delete key (their "delete" key is Backspace), and the
+        /// browser build cannot tell the host OS, so it follows the Mac convention, which also suits Chromebooks
+        /// and iPad keyboards.
         /// </summary>
-        public static EditorShortcut ResolveLocal(Key key, KeyModifiers modifiers, bool textInputFocused)
+        /// <param name="isMacOS">Whether the host is macOS.</param>
+        /// <param name="isBrowser">Whether the app runs in the browser (WebAssembly).</param>
+        public static Key DeleteKeyFor(bool isMacOS, bool isBrowser)
         {
+            return isMacOS || isBrowser ? Key.Back : Key.Delete;
+        }
+
+        /// <summary>
+        /// Resolves a no-modifier editor key. The platform's <paramref name="deleteKey"/> (see
+        /// <see cref="DeleteKeyFor"/>) maps to <see cref="EditorShortcut.Delete"/> and Space toggles animation
+        /// preview, both only when no text input is focused (so they still edit the field's text and Space
+        /// activates focused controls). Returns <see cref="EditorShortcut.None"/> for command-modifier chords.
+        /// </summary>
+        /// <param name="key">The key that was pressed.</param>
+        /// <param name="modifiers">The modifiers held with it.</param>
+        /// <param name="textInputFocused">Whether a text input has keyboard focus.</param>
+        /// <param name="deleteKey">The platform's delete key, from <see cref="DeleteKeyFor"/>.</param>
+        public static EditorShortcut ResolveLocal(Key key, KeyModifiers modifiers, bool textInputFocused, Key deleteKey)
+        {
+            // Avalonia's TextBox only marks Backspace/Delete handled when there is a character to remove, so in an
+            // empty field they would bubble here and delete the selection without the focus check.
+            if (key == deleteKey)
+            {
+                return textInputFocused ? EditorShortcut.None : EditorShortcut.Delete;
+            }
+
 #pragma warning disable IDE0072
             return key switch
             {
-                Key.Back when !textInputFocused => EditorShortcut.Delete,
-                Key.Delete => EditorShortcut.Delete,
                 Key.Space when modifiers == KeyModifiers.None && !textInputFocused => EditorShortcut.ToggleAnimationPreview,
                 _ => EditorShortcut.None,
             };
